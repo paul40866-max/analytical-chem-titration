@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分析化學自主學習系統｜酸鹼滴定曲線、多質子酸平衡與指示劑選擇</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --primary-dark: #1e3a8a;
+    --accent: #0f766e;
+    --accent-light: #ccfbf1;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 18px 24px 0 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-top {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+  .header-title h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-title p {
+    margin: 4px 0 0 0;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+  }
+  .badge-ref {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+  }
+  .nav-tabs {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    background: rgba(255,255,255,0.1);
+    color: #cbd5e1;
+    border: none;
+    padding: 10px 18px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .nav-tab:hover {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+  .nav-tab.active {
+    background: var(--bg);
+    color: var(--primary-dark);
+  }
+  main {
+    max-width: 1360px;
+    margin: 18px auto 36px auto;
+    padding: 0 18px;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1040px) {
+    .sim-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    margin: 0 0 12px 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 8px;
+  }
+  label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+  }
+  select:focus, input:focus {
+    outline: 2px solid var(--primary);
+    border-color: transparent;
+  }
+  .form-row {
+    margin-bottom: 11px;
+  }
+  .form-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .form-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hint-small {
+    font-size: 0.77rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .slider-wrap {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .step-btns, .jump-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .btn-sm {
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s;
+  }
+  .btn-sm:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .btn-jump {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 820px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-box {
+    background: var(--card);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 11px 13px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-top: 2px;
+  }
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .flask-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    margin-top: 8px;
+  }
+  .flask-svg {
+    width: 44px;
+    height: 52px;
+    flex-shrink: 0;
+  }
+  .ind-verdict {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .verdict-ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+  .verdict-bad { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+  .verdict-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+
+  .chart-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mode-pill {
+    padding: 6px 12px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .mode-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .canvas-container {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .stage-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .formula-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    margin: 10px 0;
+  }
+  .formula-math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.03rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 7px 0;
+    overflow-x: auto;
+  }
+  .verify-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 640px) {
+    .verify-compare { grid-template-columns: 1fr; }
+  }
+  .verify-item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    font-size: 0.85rem;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  table.data-table th, table.data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  table.data-table th {
+    background: #f1f5f9;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  table.data-table tr:hover { background: #f8fafc; cursor: pointer; }
+  table.data-table tr.active-row { background: #eff6ff; font-weight: 700; }
+
+  /* Quiz styles */
+  .quiz-header-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .q-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #e0e7ff;
+    color: #3730a3;
+    margin-bottom: 6px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 0.97rem;
+    margin-bottom: 10px;
+  }
+  .q-options {
+    display: grid;
+    gap: 7px;
+  }
+  .q-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.89rem;
+    transition: all 0.12s;
+  }
+  .q-opt:hover { background: #f8fafc; border-color: var(--primary); }
+  .q-opt.correct { background: var(--success-bg); border-color: #22c55e; color: #14532d; font-weight: 600; }
+  .q-opt.wrong { background: var(--danger-bg); border-color: #ef4444; color: #7f1d1d; }
+  .q-exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.86rem;
+    color: #1e293b;
+  }
+  .drill-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .callout-trap {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.86rem;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <h1>分析化學 AI 輔助自主學習系統：酸鹼滴定曲線與指示劑選擇</h1>
+      <p>涵蓋強/弱酸鹼四階段 pH 計算、多質子酸與兩性鹽平衡（Eq. 13-15）、物種分布 α 圖與雙指示劑滴定</p>
+    </div>
+    <div class="badge-ref">對照教材：Skoog 10/e Ch. 12–14 課堂講義</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('sim', this)">🔬 互動滴定模擬與四階段驗算</button>
+    <button class="nav-tab" onclick="switchTab('quiz', this)">📝 隨堂觀念闖關與隨機計算練習</button>
+    <button class="nav-tab" onclick="switchTab('ref', this)">📖 講義公式速查與常見盲點對照</button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: SIMULATOR ==================== -->
+  <section id="tab-sim" class="tab-pane active">
+    <div class="sim-grid">
+      <!-- Left Controls -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>1. 一鍵載入課堂講義例題</span>
+            <span style="font-size:0.75rem;color:#64748b;">Skoog 10/e</span>
+          </div>
+          <div class="form-row">
+            <label for="presetSelect">選擇講義標準例題或圖表條件（方便直接查證數值）：</label>
+            <select id="presetSelect" onchange="applyPreset(this.value)">
+              <option value="ex12_3">[Ch12 例題 12-3 / 表 12-3A] 弱酸滴定：50 mL 0.1000 M HOAc + 0.1000 M NaOH</option>
+              <option value="tab12_3b">[Ch12 表 12-3B 濃度效應] 稀弱酸：50 mL 0.001000 M HOAc + 0.001000 M NaOH</option>
+              <option value="ex12_1">[Ch12 例題 12-1 / 表 12-2A] 強酸滴定：50 mL 0.0500 M HCl + 0.1000 M NaOH</option>
+              <option value="tab12_2b">[Ch12 表 12-2B 濃度效應] 稀強酸：50 mL 0.000500 M HCl + 0.00100 M NaOH</option>
+              <option value="ex12_2">[Ch12 例題 12-2] 強鹼滴定：50 mL 0.0500 M NaOH + 0.1000 M HCl</option>
+              <option value="ex12_4">[Ch12 例題 12-4] 弱鹼滴定：50 mL 0.0500 M NaCN + 0.1000 M HCl</option>
+              <option value="ex13_1">[Ch13 例題 13-1 & 13-2] 強酸+弱酸混合：25 mL (0.12M HCl + 0.08M HA) + 0.10M NaOH</option>
+              <option value="ex13_9">[Ch13 例題 13-9] 雙質子酸：25 mL 0.1000 M 順丁烯二酸 (H₂M) + 0.1000 M NaOH</option>
+              <option value="fig13_4a">[Ch13 圖 13-4A] 三質子酸：25 mL 0.1000 M 磷酸 (H₃PO₄) + 0.1000 M NaOH</option>
+              <option value="fig13_5">[Ch13 圖 13-5 / Ch14] 雙質子鹼：25 mL 0.1000 M Na₂CO₃ + 0.1000 M HCl</option>
+              <option value="ex14_4">[Ch14 例題 14-4] 碳酸鹽混合雙指示劑：50 mL (Na₂CO₃+NaHCO₃) + 0.100 M HCl</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="sysType">或自訂滴定系統類型：</label>
+            <select id="sysType" onchange="onSystemTypeChange()">
+              <option value="WA_SB">單質子弱酸 (HA) ＋ 強鹼 (NaOH)</option>
+              <option value="SA_SB">強酸 (HCl) ＋ 強鹼 (NaOH)</option>
+              <option value="SB_SA">強鹼 (NaOH) ＋ 強酸 (HCl)</option>
+              <option value="WB_SA">單質子弱鹼 (B / NaA) ＋ 強酸 (HCl)</option>
+              <option value="MIX_SA_WA">強酸 (HCl) + 弱酸 (HA) 混合液 ＋ 強鹼 (NaOH)</option>
+              <option value="DA_SB">雙質子弱酸 (H₂A) ＋ 強鹼 (NaOH)</option>
+              <option value="TA_SB">三質子弱酸 (H₃A) ＋ 強鹼 (NaOH)</option>
+              <option value="CARB_SA">雙質子鹼 / 碳酸鹽系統 (CO₃²⁻ / HCO₃⁻) ＋ 強酸 (HCl)</option>
+            </select>
+          </div>
+
+          <div class="form-2col">
+            <div>
+              <label id="lblV0" for="inpV0">待測液體積 V₀ (mL)</label>
+              <input type="number" id="inpV0" value="50.00" min="1" max="500" step="1" onchange="recomputeAll()">
+            </div>
+            <div>
+              <label id="lblCt" for="inpCt">滴定劑濃度 Cₜ (M)</label>
+              <input type="number" id="inpCt" value="0.1000" min="0.0001" max="5" step="0.01" onchange="recomputeAll()">
+            </div>
+          </div>
+
+          <div class="form-2col">
+            <div>
+              <label id="lblC0" for="inpC0">待測物濃度 C₀ (M)</label>
+              <input type="number" id="inpC0" value="0.1000" min="0.0001" max="5" step="0.01" onchange="recomputeAll()">
+            </div>
+            <div id="wrapC2" style="display:none;">
+              <label id="lblC2" for="inpC2">第二成分濃度 C₂ (M)</label>
+              <input type="number" id="inpC2" value="0.0800" min="0" max="5" step="0.01" onchange="recomputeAll()">
+            </div>
+          </div>
+
+          <div id="wrapKa" class="form-3col">
+            <div id="boxKa1">
+              <label id="lblKa1" for="inpKa1">Kₐ₁</label>
+              <input type="text" id="inpKa1" value="1.75e-5" onchange="recomputeAll()">
+              <div class="hint-small" id="pka1Text">pKₐ₁ = 4.76</div>
+            </div>
+            <div id="boxKa2" style="display:none;">
+              <label for="inpKa2">Kₐ₂</label>
+              <input type="text" id="inpKa2" value="5.9e-7" onchange="recomputeAll()">
+              <div class="hint-small" id="pka2Text">pKₐ₂ = 6.23</div>
+            </div>
+            <div id="boxKa3" style="display:none;">
+              <label for="inpKa3">Kₐ₃</label>
+              <input type="text" id="inpKa3" value="4.5e-13" onchange="recomputeAll()">
+              <div class="hint-small" id="pka3Text">pKₐ₃ = 12.35</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buret Control -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. 滴定管加入體積控制 (25 °C)</span>
+            <span id="buretReadout" style="color:var(--primary);font-weight:800;">25.00 mL</span>
+          </div>
+          <div class="slider-wrap">
+            <div class="slider-header">
+              <span style="font-size:0.8rem;color:var(--muted);">滑動或輸入體積 V (mL)：</span>
+              <input type="number" id="inpV" value="25.00" min="0" max="100" step="0.1" style="width:95px;padding:4px 8px;font-weight:700;" oninput="setVolume(this.value)">
+            </div>
+            <input type="range" id="sliderV" min="0" max="70" step="0.05" value="25.00" oninput="setVolume(this.value)">
+            <div class="step-btns">
+              <button class="btn-sm" onclick="stepVolume(-1)">-1.0 mL</button>
+              <button class="btn-sm" onclick="stepVolume(-0.1)">-0.10 mL</button>
+              <button class="btn-sm" onclick="stepVolume(-0.01)">-0.01 mL</button>
+              <button class="btn-sm" onclick="stepVolume(0.01)">+0.01 mL</button>
+              <button class="btn-sm" onclick="stepVolume(0.1)">+0.10 mL</button>
+              <button class="btn-sm" onclick="stepVolume(1)">+1.0 mL</button>
+            </div>
+          </div>
+          <label>快速跳轉至關鍵滴定點：</label>
+          <div id="jumpBtns" class="jump-btns"></div>
+        </div>
+
+        <!-- Indicator Control -->
+        <div class="card">
+          <div class="card-title">
+            <span>3. 酸鹼指示劑選擇與誤差診斷</span>
+            <span style="font-size:0.75rem;color:#64748b;">Table 12-1</span>
+          </div>
+          <div class="form-row">
+            <label for="indSelect">選擇觀察指示劑（pH 變色範圍 ≈ pKₐ ± 1）：</label>
+            <select id="indSelect" onchange="updateIndicatorUI(); drawChart();">
+              <option value="phth">酚酞 Phenolphthalein (pH 8.3–10.0｜無色 → 粉紅)</option>
+              <option value="btb">溴百里酚藍 Bromothymol blue (pH 6.2–7.6｜黃 → 藍)</option>
+              <option value="bcg">溴甲酚綠 Bromocresol green (pH 3.8–5.4｜黃 → 藍)</option>
+              <option value="mr">甲基紅 Methyl red (pH 4.2–6.3｜紅 → 黃)</option>
+              <option value="mo">甲基橙 Methyl orange (pH 3.1–4.4｜紅 → 橙黃)</option>
+              <option value="thymol">百里酚酞 Thymolphthalein (pH 9.3–10.5｜無色 → 藍)</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;cursor:pointer;margin-bottom:8px;color:var(--text);">
+            <input type="checkbox" id="chkShow3Bands" checked onchange="drawChart()">
+            在圖上同時顯示講義三大代表指示劑色帶（酚酞 / BTB / BCG）
+          </label>
+
+          <div class="flask-bar">
+            <svg class="flask-svg" viewBox="0 0 64 76">
+              <path d="M24 6 H40 M27 6 V24 L10 62 Q7 69 15 70 H49 Q57 69 54 62 L37 24 V6" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="flaskLiquid" d="M16 48 L48 48 L53 61 Q55 67 48 68 H16 Q9 67 11 61 Z" fill="rgba(244,114,182,0.15)" stroke="none"/>
+            </svg>
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;" id="flaskColorTitle">目前錐形瓶溶液顏色：無色 (酸型 HIn 為主)</div>
+              <div style="font-size:0.78rem;color:var(--muted);" id="flaskRatioText">[In⁻] / [HIn] 比值與過渡狀態</div>
+            </div>
+          </div>
+
+          <div id="indVerdict" class="ind-verdict verdict-ok"></div>
+        </div>
+      </div>
+
+      <!-- Right Charts & Formula Breakdown -->
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">目前滴定劑體積 V</div>
+            <div class="kpi-val" id="kpiV">25.00 mL</div>
+            <div class="kpi-sub" id="kpiProgress">滴定進度：50.0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">溶液精確 pH 值 (25 °C)</div>
+            <div class="kpi-val" id="kpiPH" style="color:#0f766e;">4.76</div>
+            <div class="kpi-sub" id="kpiH3O">[H₃O⁺] = 1.75 × 10⁻⁵ M</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">當量點體積 Vₑq</div>
+            <div class="kpi-val" id="kpiVeq">50.00 mL</div>
+            <div class="kpi-sub" id="kpiPHeq">當量點 pH = 8.73</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">目前所處滴定階段</div>
+            <div class="kpi-val" id="kpiStageShort" style="font-size:1.05rem;line-height:1.35;">緩衝溶液區</div>
+            <div class="kpi-sub" id="kpiDominant">主要物種：HA 與 A⁻</div>
+          </div>
+        </div>
+
+        <!-- Chart Card -->
+        <div class="card">
+          <div class="chart-toolbar">
+            <div class="mode-pills">
+              <button class="mode-pill active" onclick="setChartMode('ph', this)">📈 pH 滴定曲線</button>
+              <button class="mode-pill" onclick="setChartMode('alpha_v', this)">🧬 物種分布 α vs 體積 (Fig 12-9 / 13-7)</button>
+              <button class="mode-pill" onclick="setChartMode('alpha_ph', this)">🧪 物種分布 α vs pH (Fig 13-6)</button>
+              <button class="mode-pill" onclick="setChartMode('deriv', this)">📐 一階/二階微分找終點 (Feature 12-6)</button>
+            </div>
+            <span style="font-size:0.77rem;color:#64748b;">💡 點擊圖表任意位置可直接移動滴定體積</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="mainCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Verification Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>🔍 目前滴定階段解析：課堂講義公式 vs 精確電荷平衡驗算</span>
+            <span id="stageBadge" class="stage-badge">階段二：緩衝區</span>
+          </div>
+          <div id="stepBreakdownContent"></div>
+        </div>
+
+        <!-- Reference Points Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>📊 關鍵滴定體積點數值對照表（點擊任一列可跳轉驗算）</span>
+            <span style="font-size:0.76rem;color:#64748b;">可與講義 Table 12-2 / 12-3 / 例題直接核對</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="keyPointsTable">
+              <thead>
+                <tr>
+                  <th>滴定體積 V (mL)</th>
+                  <th>階段說明</th>
+                  <th>講義公式近似 pH</th>
+                  <th>精確電荷平衡 pH</th>
+                  <th>[H₃O⁺] (M)</th>
+                  <th>近似偏差 |ΔpH|</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: QUIZ & DRILL ==================== -->
+  <section id="tab-quiz" class="tab-pane">
+    <div class="drill-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;color:var(--primary-dark);font-size:1.08rem;">🎲 隨機滴定計算練習題產生器（適合搭配工程計算機實戰演練）</h3>
+          <p style="margin:3px 0 0 0;font-size:0.85rem;color:var(--muted);">每次點擊產生不同濃度與體積的酸鹼滴定計算題，輸入你的計算機答案後可查看完整四階段步驟詳解！</p>
+        </div>
+        <button class="btn-primary" onclick="generateDrill()">🔄 產生新計算題</button>
+      </div>
+      <div id="drillProblemText" style="font-weight:700;font-size:0.97rem;background:#fff;padding:12px 14px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:10px;"></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+        <label for="drillAns" style="margin:0;color:var(--text);">輸入你算出的 pH 值（取至小數點後兩位）：</label>
+        <input type="number" id="drillAns" step="0.01" placeholder="例如 4.76" style="width:140px;">
+        <button class="btn-primary" style="background:var(--accent);" onclick="checkDrill()">✓ 批改並看詳解</button>
+        <button class="btn-sm" onclick="loadDrillIntoSim()">🔬 將此題載入模擬器驗證</button>
+      </div>
+      <div id="drillFeedback" style="display:none;margin-top:12px;padding:12px 14px;background:#fff;border-radius:8px;border:1px solid #cbd5e1;font-size:0.89rem;"></div>
+    </div>
+
+    <div class="card quiz-header-card">
+      <div>
+        <h3 style="margin:0;color:var(--primary-dark);font-size:1.06rem;">🏆 Skoog Ch. 12–14 核心觀念與計算闖關測驗（共 8 題）</h3>
+        <p style="margin:3px 0 0 0;font-size:0.84rem;color:var(--muted);">題目設計對應劉政樺老師課堂講義重點與常見考試陷阱。作答完畢可點擊「產出個人練習成績單」截圖放入報告！</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <div style="font-size:1rem;font-weight:800;color:var(--primary-dark);" id="quizScoreBoard">目前得分：0 / 8（已作答 0 題）</div>
+        <button class="btn-primary" style="padding:6px 12px;font-size:0.84rem;" onclick="toggleScoreCard()">📋 產出個人練習成績單</button>
+        <button class="btn-sm" onclick="resetQuiz()">重設測驗</button>
+      </div>
+    </div>
+
+    <!-- Printable / Screenshot-ready Personal Practice Summary Card -->
+    <div id="scoreCardBox" class="card" style="display:none;border:2px solid #1d4ed8;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #dbeafe;padding-bottom:10px;margin-bottom:12px;">
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;color:#1d4ed8;letter-spacing:0.5px;">115-1 分析化學 AI 輔助自主學習・實際操作與測試證據</div>
+          <h3 style="margin:2px 0 0 0;font-size:1.12rem;color:#0f172a;">📊 酸鹼滴定、多質子酸兩性鹽與指示劑選擇 — 個人練習成績單</h3>
+        </div>
+        <div style="text-align:right;font-size:0.8rem;color:#475569;">
+          <div id="scTimestamp">測驗時間：—</div>
+          <button class="btn-sm" style="margin-top:4px;" onclick="document.getElementById('scoreCardBox').style.display='none'">收合卡片</button>
+        </div>
+      </div>
+      <div id="scoreCardBody"></div>
+    </div>
+
+    <div id="quizContainer"></div>
+  </section>
+
+  <!-- ==================== TAB 3: FORMULA & MISCONCEPTIONS ==================== -->
+  <section id="tab-ref" class="tab-pane">
+    <div class="ref-grid">
+      <div class="card">
+        <div class="card-title">📌 弱酸滴定四階段標準公式（Ch. 12 Section 12C）</div>
+        <p style="font-size:0.86rem;margin-top:0;">以強鹼 NaOH (濃度 C<sub>t</sub>) 滴定弱酸 HA (體積 V<sub>0</sub>、濃度 C<sub>0</sub>、解離常數 K<sub>a</sub>)：</p>
+        <div class="formula-box">
+          <strong>1. 起始點 (V = 0)：只有弱酸 HA</strong>
+          <div class="formula-math">[H<sub>3</sub>O<sup>+</sup>] = &radic;(K<sub>a</sub> c<sub>HA</sub>) &nbsp;（若 c<sub>HA</sub> / K<sub>a</sub> &gt; 500；否則解二次方程式 [H<sub>3</sub>O<sup>+</sup>]<sup>2</sup> + K<sub>a</sub>[H<sub>3</sub>O<sup>+</sup>] &minus; K<sub>a</sub>c<sub>HA</sub> = 0）</div>
+          <strong>2. 當量點前緩衝區 (0 &lt; V &lt; V<sub>eq</sub>)：HA / NaA 緩衝系統</strong>
+          <div class="formula-math">[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> &middot; (c<sub>HA</sub> / c<sub>NaA</sub>) &nbsp;&rArr;&nbsp; pH = pK<sub>a</sub> + log([A<sup>&minus;</sup>]/[HA])</div>
+          <div style="font-size:0.82rem;color:var(--accent);font-weight:700;">★ 半當量點 (V = &frac12;V<sub>eq</sub>)：c<sub>HA</sub> = c<sub>NaA</sub>，故 [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>，pH = pK<sub>a</sub>，且緩衝容量最大！</div>
+          <strong style="display:block;margin-top:8px;">3. 當量點 (V = V<sub>eq</sub>)：全部轉為共軛鹼鹽 NaA</strong>
+          <div class="formula-math">K<sub>b</sub> = K<sub>w</sub> / K<sub>a</sub>，[OH<sup>&minus;</sup>] &approx; &radic;(K<sub>b</sub> c<sub>NaA</sub>)，其中 c<sub>NaA</sub> = (C<sub>0</sub>V<sub>0</sub>) / (V<sub>0</sub> + V<sub>eq</sub>) &nbsp;&rArr;&nbsp; <strong>pH &gt; 7（呈鹼性！）</strong></div>
+          <strong>4. 過當量點 (V &gt; V<sub>eq</sub>)：過量強鹼抑制 A<sup>&minus;</sup> 水解</strong>
+          <div class="formula-math">[OH<sup>&minus;</sup>] &approx; c<sub>NaOH</sub> = (C<sub>t</sub>V &minus; C<sub>0</sub>V<sub>0</sub>) / (V<sub>0</sub> + V)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📌 兩性鹽 NaHA 與多質子酸滴定（Ch. 13 Section 13D &amp; 13E）</div>
+        <p style="font-size:0.86rem;margin-top:0;">多質子酸 H<sub>2</sub>A 滴定至第一當量點時生成兩性物質 HA<sup>&minus;</sup>（既可解離出 H<sub>3</sub>O<sup>+</sup> 亦可水解產生 OH<sup>&minus;</sup>）：</p>
+        <div class="formula-box">
+          <strong>講義完整近似式（Equation 13-15，Ch. 13 Slide 22）：</strong>
+          <div class="formula-math">[H<sub>3</sub>O<sup>+</sup>] = &radic;<span style="text-decoration:overline;">&nbsp;(K<sub>a2</sub> c<sub>NaHA</sub> + K<sub>w</sub>) / (1 + c<sub>NaHA</sub> / K<sub>a1</sub>)&nbsp;</span></div>
+          <strong>簡化公式（Equation 13-16）及其嚴格適用前提：</strong>
+          <div class="formula-math">[H<sub>3</sub>O<sup>+</sup>] &approx; &radic;(K<sub>a1</sub> K<sub>a2</sub>) &nbsp;&rArr;&nbsp; pH &approx; &frac12;(pK<sub>a1</sub> + pK<sub>a2</sub>)</div>
+        </div>
+        <div class="callout-trap">
+          <strong>⚠️ 查證重點（講義例題 13-6、13-7、13-9 特別強調）：</strong><br>
+          簡化式 <code>pH = &frac12;(pK<sub>a1</sub> + pK<sub>a2</sub>)</code> 只有在 <strong>c<sub>NaHA</sub> / K<sub>a1</sub> &gg; 1</strong> 且 <strong>K<sub>a2</sub> c<sub>NaHA</sub> &gg; K<sub>w</sub></strong> 時才成立！<br>
+          &bull; 例如順丁烯二酸第一當量點 (K<sub>a1</sub> = 1.3&times;10<sup>&minus;2</sup> 較大)，簡化式算得 pH = 4.06，但用 Eq. 13-15 算得正確值為 <strong>pH = 4.11</strong>。<br>
+          &bull; 例如 1.0&times;10<sup>&minus;3</sup> M Na<sub>2</sub>HPO<sub>4</sub> (例題 13-6)，K<sub>a3</sub>c 與 K<sub>w</sub> 數量級相當，忽略 K<sub>w</sub> 會造成極大誤差！
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📌 指示劑選擇原則與兩類滴定誤差（Ch. 12 Section 12A-2）</div>
+        <ul style="font-size:0.87rem;padding-left:18px;margin:0;">
+          <li><strong>變色範圍推導 (Slide 7)：</strong>人眼辨識純酸色需 <code>[HIn]/[In<sup>&minus;</sup>] &ge; 10</code>，純鹼色需 <code>[HIn]/[In<sup>&minus;</sup>] &le; 1/10</code>，取負對數得變色範圍 <strong>pH = pK<sub>a,HIn</sub> &plusmn; 1</strong>。</li>
+          <li><strong>固定誤差 (Determinate error, Slide 9)：</strong>指示劑變色 pH 與當量點 pH 不一致所造成。必須選變色範圍落在「當量點陡峭 pH 突躍區」內的指示劑！</li>
+          <li><strong>不定誤差 (Indeterminate error, Slide 9)：</strong>人眼判讀中間過渡色的隨機不確定度，當量點每毫升的 pH 變化率 (&Delta;pH/&Delta;V) 越大，不定誤差越小。</li>
+        </ul>
+        <div class="callout-trap">
+          <strong>⚠️ 常見盲點：強鹼滴定弱酸不能看「酸」就選酸性指示劑！</strong><br>
+          0.1 M NaOH 滴定 0.1 M 醋酸的當量點產物是醋酸鈉 (pH = 8.73 &gt; 7)，必須選鹼性範圍變色的<strong>酚酞 (8.3–10.0)</strong>；若選溴百里酚藍 (6.2–7.6) 或溴甲酚綠 (3.8–5.4)，還沒滴到當量點就會提早在緩衝區變色！此外若濃度稀釋至 0.001 M (Slide 31 Curve B)，連酚酞都無法給出明顯終點。
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📌 多質子酸多終點條件與碳酸鹽雙指示劑（Ch. 13 &amp; Ch. 14）</div>
+        <ul style="font-size:0.87rem;padding-left:18px;margin:0;">
+          <li><strong>出現兩個可用終點的條件 (Ch. 13 Slide 40)：</strong><br>
+            (1) 相鄰解離常數比值 <strong>K<sub>a1</sub> / K<sub>a2</sub> &gt; 10<sup>4</sup></strong>（講義亦提到 &gt; 10<sup>3</sup> 可初步分開計算）；<br>
+            (2) 較弱那一步的解離常數必須 <strong>K<sub>a</sub> &gt; 10<sup>&minus;8</sup></strong>。<br>
+            &rarr; 因此磷酸 H<sub>3</sub>PO<sub>4</sub> 雖然有三顆質子，但 K<sub>a3</sub> = 4.5&times;10<sup>&minus;13</sup> 太小，水溶液中最多只能觀察到<strong>兩個</strong>滴定終點！</li>
+          <li style="margin-top:8px;"><strong>碳酸鹽混合液雙指示劑分析 (Ch. 14 Table 14-2 &amp; Fig. 14-3)：</strong><br>
+            以強酸滴定等體積樣品至酚酞終點 (V<sub>phth</sub>, pH &approx; 8.3) 與溴甲酚綠終點 (V<sub>bcg</sub>, pH &approx; 3.8)：<br>
+            &bull; 只有 NaOH：<code>V<sub>phth</sub> = V<sub>bcg</sub></code><br>
+            &bull; 只有 Na<sub>2</sub>CO<sub>3</sub>：<code>V<sub>phth</sub> = &frac12; V<sub>bcg</sub></code><br>
+            &bull; 只有 NaHCO<sub>3</sub>：<code>V<sub>phth</sub> = 0, V<sub>bcg</sub> &gt; 0</code><br>
+            &bull; NaOH + Na<sub>2</sub>CO<sub>3</sub> 共存：<code>V<sub>phth</sub> &gt; &frac12; V<sub>bcg</sub></code><br>
+            &bull; Na<sub>2</sub>CO<sub>3</sub> + NaHCO<sub>3</sub> 共存：<code>V<sub>phth</sub> &lt; &frac12; V<sub>bcg</sub></code>（注意 NaOH 與 NaHCO<sub>3</sub> 會反應生成 Na<sub>2</sub>CO<sub>3</sub>，故兩者不可共存！）
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const KW = 1.00e-14;
+
+const INDICATORS = {
+  phth:   { name: "酚酞 Phenolphthalein", min: 8.3, max: 10.0, pka: 9.15, cAcid: [255,255,255,0.08], cBase: [236,72,153,0.68], acidName: "無色", baseName: "粉紅/紫紅" },
+  btb:    { name: "溴百里酚藍 Bromothymol blue", min: 6.2, max: 7.6, pka: 7.10, cAcid: [250,204,21,0.65], cBase: [37,99,235,0.65], acidName: "黃色", baseName: "藍色" },
+  bcg:    { name: "溴甲酚綠 Bromocresol green", min: 3.8, max: 5.4, pka: 4.66, cAcid: [250,204,21,0.65], cBase: [2,132,199,0.68], acidName: "黃色", baseName: "藍綠色" },
+  mr:     { name: "甲基紅 Methyl red", min: 4.2, max: 6.3, pka: 5.00, cAcid: [239,68,68,0.65], cBase: [250,204,21,0.65], acidName: "紅色", baseName: "黃色" },
+  mo:     { name: "甲基橙 Methyl orange", min: 3.1, max: 4.4, pka: 3.46, cAcid: [239,68,68,0.68], cBase: [251,191,36,0.68], acidName: "紅色", baseName: "橙黃色" },
+  thymol: { name: "百里酚酞 Thymolphthalein", min: 9.3, max: 10.5, pka: 9.90, cAcid: [255,255,255,0.08], cBase: [37,99,235,0.68], acidName: "無色", baseName: "藍色" }
+};
+
+const PRESETS = {
+  ex12_3:   { sys: "WA_SB", V0: 50.00, C0: 0.1000, C2: 0, Ct: 0.1000, Ka1: 1.75e-5, Ka2: 0, Ka3: 0, Vinit: 25.00, ind: "phth", maxV: 70 },
+  tab12_3b: { sys: "WA_SB", V0: 50.00, C0: 0.001000, C2: 0, Ct: 0.001000, Ka1: 1.75e-5, Ka2: 0, Ka3: 0, Vinit: 50.00, ind: "phth", maxV: 70 },
+  ex12_1:   { sys: "SA_SB", V0: 50.00, C0: 0.0500, C2: 0, Ct: 0.1000, Ka1: 1, Ka2: 0, Ka3: 0, Vinit: 10.00, ind: "phth", maxV: 35 },
+  tab12_2b: { sys: "SA_SB", V0: 50.00, C0: 0.000500, C2: 0, Ct: 0.00100, Ka1: 1, Ka2: 0, Ka3: 0, Vinit: 25.00, ind: "btb", maxV: 35 },
+  ex12_2:   { sys: "SB_SA", V0: 50.00, C0: 0.0500, C2: 0, Ct: 0.1000, Ka1: 1, Ka2: 0, Ka3: 0, Vinit: 24.50, ind: "btb", maxV: 35 },
+  ex12_4:   { sys: "WB_SA", V0: 50.00, C0: 0.0500, C2: 0, Ct: 0.1000, Ka1: 6.2e-10, Ka2: 0, Ka3: 0, Vinit: 25.00, ind: "mr", maxV: 35 },
+  ex13_1:   { sys: "MIX_SA_WA", V0: 25.00, C0: 0.1200, C2: 0.0800, Ct: 0.1000, Ka1: 1.00e-4, Ka2: 0, Ka3: 0, Vinit: 29.00, ind: "phth", maxV: 60 },
+  ex13_9:   { sys: "DA_SB", V0: 25.00, C0: 0.1000, C2: 0, Ct: 0.1000, Ka1: 1.3e-2, Ka2: 5.9e-7, Ka3: 0, Vinit: 25.00, ind: "phth", maxV: 60 },
+  fig13_4a: { sys: "TA_SB", V0: 25.00, C0: 0.1000, C2: 0, Ct: 0.1000, Ka1: 7.11e-3, Ka2: 6.32e-8, Ka3: 4.5e-13, Vinit: 25.00, ind: "phth", maxV: 65 },
+  fig13_5:  { sys: "CARB_SA", V0: 25.00, C0: 0.1000, C2: 0.0000, Ct: 0.1000, Ka1: 4.2e-7, Ka2: 4.69e-11, Ka3: 0, Vinit: 25.00, ind: "bcg", maxV: 60 },
+  ex14_4:   { sys: "CARB_SA", V0: 50.00, C0: 0.0442, C2: 0.0084, Ct: 0.1000, Ka1: 4.2e-7, Ka2: 4.69e-11, Ka3: 0, Vinit: 22.10, ind: "bcg", maxV: 60 }
+};
+
+let state = {
+  chartMode: "ph",
+  curveData: [],
+  V: 25.00,
+  maxV: 70
+};
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'sim') drawChart();
+}
+
+function getParams() {
+  const sys = document.getElementById('sysType').value;
+  const V0 = Math.max(0.1, parseFloat(document.getElementById('inpV0').value) || 50);
+  const C0 = Math.max(1e-6, parseFloat(document.getElementById('inpC0').value) || 0.1);
+  const C2 = Math.max(0, parseFloat(document.getElementById('inpC2').value) || 0);
+  const Ct = Math.max(1e-6, parseFloat(document.getElementById('inpCt').value) || 0.1);
+  const Ka1 = Math.max(1e-16, parseFloat(document.getElementById('inpKa1').value) || 1.75e-5);
+  const Ka2 = Math.max(0, parseFloat(document.getElementById('inpKa2').value) || 0);
+  const Ka3 = Math.max(0, parseFloat(document.getElementById('inpKa3').value) || 0);
+  return { sys, V0, C0, C2, Ct, Ka1, Ka2, Ka3 };
+}
+
+function computeAlphas(h, n, Ka1, Ka2, Ka3) {
+  if (n === 1) {
+    const D = h + Ka1;
+    return [h / D, Ka1 / D];
+  } else if (n === 2) {
+    const D = h * h + Ka1 * h + Ka1 * Ka2;
+    return [h * h / D, Ka1 * h / D, Ka1 * Ka2 / D];
+  } else if (n === 3) {
+    const D = h * h * h + Ka1 * h * h + Ka1 * Ka2 * h + Ka1 * Ka2 * Ka3;
+    return [h * h * h / D, Ka1 * h * h / D, Ka1 * Ka2 * h / D, Ka1 * Ka2 * Ka3 / D];
+  }
+  return [1];
+}
+
+// Rigorous Charge-Balance Solver via Bisection on pH in [-2, 16]
+function solveExactPH(V, p) {
+  const Vtot = p.V0 + V;
+  let lo = -2.0, hi = 16.0;
+  for (let iter = 0; iter < 90; iter++) {
+    const mid = 0.5 * (lo + hi);
+    const h = Math.pow(10, -mid);
+    const oh = KW / h;
+    let f = 0;
+
+    if (p.sys === "SA_SB") {
+      const cCl = (p.C0 * p.V0) / Vtot;
+      const cNa = (p.Ct * V) / Vtot;
+      f = h + cNa - oh - cCl;
+    } else if (p.sys === "SB_SA") {
+      const cNa = (p.C0 * p.V0) / Vtot;
+      const cCl = (p.Ct * V) / Vtot;
+      f = h + cNa - oh - cCl;
+    } else if (p.sys === "WA_SB") {
+      const cA = (p.C0 * p.V0) / Vtot;
+      const cNa = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 1, p.Ka1, 0, 0);
+      f = h + cNa - oh - cA * al[1];
+    } else if (p.sys === "WB_SA") {
+      // p.Ka1 stores Ka of conjugate acid BH+ / HA
+      const c0 = (p.C0 * p.V0) / Vtot;
+      const cCl = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 1, p.Ka1, 0, 0);
+      f = h + c0 * al[0] - oh - cCl;
+    } else if (p.sys === "MIX_SA_WA") {
+      const cCl = (p.C0 * p.V0) / Vtot;
+      const cA = (p.C2 * p.V0) / Vtot;
+      const cNa = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 1, p.Ka1, 0, 0);
+      f = h + cNa - oh - cCl - cA * al[1];
+    } else if (p.sys === "DA_SB") {
+      const cA = (p.C0 * p.V0) / Vtot;
+      const cNa = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 2, p.Ka1, p.Ka2, 0);
+      f = h + cNa - oh - cA * (al[1] + 2 * al[2]);
+    } else if (p.sys === "TA_SB") {
+      const cA = (p.C0 * p.V0) / Vtot;
+      const cNa = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 3, p.Ka1, p.Ka2, p.Ka3);
+      f = h + cNa - oh - cA * (al[1] + 2 * al[2] + 3 * al[3]);
+    } else if (p.sys === "CARB_SA") {
+      // C0 = Na2CO3, C2 = NaHCO3
+      const cCO3 = (p.C0 * p.V0) / Vtot;
+      const cHCO3 = (p.C2 * p.V0) / Vtot;
+      const cNa = 2 * cCO3 + cHCO3;
+      const cT = cCO3 + cHCO3;
+      const cCl = (p.Ct * V) / Vtot;
+      const al = computeAlphas(h, 2, p.Ka1, p.Ka2, 0);
+      f = h + cNa - oh - cCl - cT * (al[1] + 2 * al[2]);
+    }
+
+    if (f > 0) lo = mid;
+    else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+function getEquivalenceVolumes(p) {
+  if (p.sys === "SA_SB" || p.sys === "SB_SA" || p.sys === "WA_SB" || p.sys === "WB_SA") {
+    return [(p.C0 * p.V0) / p.Ct];
+  } else if (p.sys === "MIX_SA_WA") {
+    const v1 = (p.C0 * p.V0) / p.Ct;
+    const v2 = ((p.C0 + p.C2) * p.V0) / p.Ct;
+    return [v1, v2];
+  } else if (p.sys === "DA_SB") {
+    const v1 = (p.C0 * p.V0) / p.Ct;
+    return [v1, 2 * v1];
+  } else if (p.sys === "TA_SB") {
+    const v1 = (p.C0 * p.V0) / p.Ct;
+    return [v1, 2 * v1, 3 * v1];
+  } else if (p.sys === "CARB_SA") {
+    const v1 = (p.C0 * p.V0) / p.Ct;
+    const v2 = ((2 * p.C0 + p.C2) * p.V0) / p.Ct;
+    return v1 > 1e-6 ? [v1, v2] : [v2];
+  }
+  return [25];
+}
+
+// Textbook Standard Formula Approximation for comparison & teaching
+function solveTextbookApprox(V, p) {
+  const Vtot = p.V0 + V;
+  const eps = 1e-5;
+  const veqs = getEquivalenceVolumes(p);
+
+  if (p.sys === "SA_SB") {
+    const veq = veqs[0];
+    if (Math.abs(V - veq) < eps) {
+      return { stage: "階段二：當量點 (Equivalence Point)", ph: 7.00, formula: "[H₃O⁺] = [OH⁻] = √Kw = 1.00 × 10⁻⁷ M", note: "強酸與強鹼完全中和，水自解離決定 pH = 7.00。" };
+    } else if (V < veq) {
+      const cHCl = (p.C0 * p.V0 - p.Ct * V) / Vtot;
+      const ph = -Math.log10(cHCl);
+      return { stage: V < eps ? "階段一：滴定前起始點" : "階段一：當量點前（過量強酸）", ph, formula: `[H₃O⁺] ≈ c_HCl = (${(p.C0*p.V0).toFixed(3)} − ${(p.Ct*V).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cHCl)} M`, note: "當 c_HCl > 10⁻⁶ M 時可忽略水的自解離（若極稀或極接近當量點則需計入水的貢獻）。" };
+    } else {
+      const cNaOH = (p.Ct * V - p.C0 * p.V0) / Vtot;
+      const ph = 14.00 + Math.log10(cNaOH);
+      return { stage: "階段三：過當量點（過量強鹼）", ph, formula: `[OH⁻] ≈ c_NaOH = (${(p.Ct*V).toFixed(3)} − ${(p.C0*p.V0).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cNaOH)} M`, note: "pOH = −log[OH⁻]，pH = 14.00 − pOH。" };
+    }
+  }
+
+  if (p.sys === "SB_SA") {
+    const veq = veqs[0];
+    if (Math.abs(V - veq) < eps) {
+      return { stage: "階段二：當量點 (Equivalence Point)", ph: 7.00, formula: "[H₃O⁺] = √Kw = 1.00 × 10⁻⁷ M", note: "強鹼與強酸完全中和（講義例題 12-2b）。" };
+    } else if (V < veq) {
+      const cNaOH = (p.C0 * p.V0 - p.Ct * V) / Vtot;
+      const ph = 14.00 + Math.log10(cNaOH);
+      return { stage: V < eps ? "階段一：滴定前起始點" : "階段一：當量點前（剩餘強鹼）", ph, formula: `[OH⁻] = c_NaOH = (${(p.C0*p.V0).toFixed(3)} − ${(p.Ct*V).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cNaOH)} M`, note: "由剩餘 OH⁻ 求 [H₃O⁺] = Kw / [OH⁻]（講義例題 12-2a）。" };
+    } else {
+      const cHCl = (p.Ct * V - p.C0 * p.V0) / Vtot;
+      const ph = -Math.log10(cHCl);
+      return { stage: "階段三：過當量點（過量強酸）", ph, formula: `[H₃O⁺] = c_HCl = (${(p.Ct*V).toFixed(3)} − ${(p.C0*p.V0).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cHCl)} M`, note: "由過量 HCl 決定 pH（講義例題 12-2c）。" };
+    }
+  }
+
+  if (p.sys === "WA_SB") {
+    const veq = veqs[0];
+    if (V < eps) {
+      const hSimp = Math.sqrt(p.Ka1 * p.C0);
+      const ph = -Math.log10(hSimp);
+      return {
+        stage: "階段一：起始點（純弱酸解離）",
+        ph,
+        formula: `[H₃O⁺] ≈ √(Kₐ · c_HA) = √(${fmtSci(p.Ka1)} × ${p.C0}) = ${fmtSci(hSimp)} M`,
+        note: `講義例題 12-3 起始式。檢驗：c_HA / Kₐ = ${(p.C0/p.Ka1).toExponential(2)}${(p.C0/p.Ka1 < 400) ? "（比值偏小，直接開根號會有輕微近似誤差，宜解二次式！）" : "（遠大於 400，近似非常準確！）"}`
+      };
+    } else if (V < veq - eps) {
+      const nHA = p.C0 * p.V0 - p.Ct * V;
+      const nA = p.Ct * V;
+      const h = p.Ka1 * (nHA / nA);
+      const ph = -Math.log10(h);
+      const isHalf = Math.abs(V - 0.5 * veq) < 0.02;
+      return {
+        stage: isHalf ? "階段二：半當量點 (Half-Equivalence Point, pH = pKₐ)" : "階段二：緩衝溶液區 (Buffer Region)",
+        ph,
+        formula: isHalf
+          ? `c_HA = c_NaA ⇒ [H₃O⁺] = Kₐ = ${fmtSci(p.Ka1)} M ⇒ pH = pKₐ = ${(-Math.log10(p.Ka1)).toFixed(2)}`
+          : `[H₃O⁺] = Kₐ · (c_HA / c_NaA) = ${fmtSci(p.Ka1)} × (${nHA.toFixed(3)} / ${nA.toFixed(3)}) = ${fmtSci(h)} M`,
+        note: isHalf
+          ? "半當量點時酸與共軛鹼濃度相等、體積對消，緩衝容量達最大值（講義 Ch.12 Slide 28）！"
+          : "注意分子分母同除以總體積 V_total 會互相約掉（若非常接近當量點或溶液極稀，簡單緩衝公式會與精確解產生偏差）。"
+      };
+    } else if (Math.abs(V - veq) <= eps) {
+      const cNaA = (p.C0 * p.V0) / Vtot;
+      const Kb = KW / p.Ka1;
+      const oh = Math.sqrt(Kb * cNaA);
+      const ph = 14.00 + Math.log10(oh);
+      return {
+        stage: "階段三：當量點（共軛鹼鹽 NaA 水解，pH > 7）",
+        ph,
+        formula: `c_NaA = ${(p.C0*p.V0).toFixed(3)} / ${Vtot.toFixed(2)} = ${cNaA.toFixed(5)} M；Kb = Kw/Kₐ = ${fmtSci(Kb)}；[OH⁻] ≈ √(Kb · c_NaA) = ${fmtSci(oh)} M`,
+        note: "重要觀念：弱酸與強鹼滴定的當量點並非中性 (pH ≠ 7)，而是共軛鹼水解呈鹼性，故需選用酚酞等鹼性範圍變色指示劑！"
+      };
+    } else {
+      const cNaOH = (p.Ct * V - p.C0 * p.V0) / Vtot;
+      const ph = 14.00 + Math.log10(cNaOH);
+      return {
+        stage: "階段四：過當量點（過量強鹼主導）",
+        ph,
+        formula: `[OH⁻] ≈ c_NaOH = (${(p.Ct*V).toFixed(3)} − ${(p.C0*p.V0).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cNaOH)} M`,
+        note: "過量強鹼提供的 OH⁻ 強烈抑制 A⁻ 的水解，滴定曲線在此區與強酸滴定曲線重合（講義例題 12-3 末段）。"
+      };
+    }
+  }
+
+  if (p.sys === "WB_SA") {
+    const veq = veqs[0];
+    const Kb = KW / p.Ka1;
+    if (V < eps) {
+      const oh = Math.sqrt(Kb * p.C0);
+      return {
+        stage: "階段一：起始點（純弱鹼水解，例題 12-4a）",
+        ph: 14.00 + Math.log10(oh),
+        formula: `Kb = Kw / Kₐ = ${fmtSci(Kb)}；[OH⁻] ≈ √(Kb · c_B) = ${fmtSci(oh)} M`,
+        note: "由 [OH⁻] 計算 pOH，再用 pH = 14.00 − pOH。"
+      };
+    } else if (V < veq - eps) {
+      const nB = p.C0 * p.V0 - p.Ct * V;
+      const nBH = p.Ct * V;
+      const h = p.Ka1 * (nBH / nB);
+      const isHalf = Math.abs(V - 0.5 * veq) < 0.02;
+      return {
+        stage: isHalf ? "階段二：半當量點 (pOH = pKb, pH = pKₐ)" : "階段二：弱鹼/共軛酸緩衝區（例題 12-4b）",
+        ph: -Math.log10(h),
+        formula: `[H₃O⁺] = Kₐ · (c_HB / c_B) = ${fmtSci(p.Ka1)} × (${nBH.toFixed(3)} / ${nB.toFixed(3)}) = ${fmtSci(h)} M`,
+        note: "直接代入共軛酸的 Kₐ 表達式即可一步算出 [H₃O⁺]（講義 Slide 34 作法）。"
+      };
+    } else if (Math.abs(V - veq) <= eps) {
+      const cHB = (p.C0 * p.V0) / Vtot;
+      const h = Math.sqrt(p.Ka1 * cHB);
+      return {
+        stage: "階段三：當量點（全部轉為共軛弱酸，pH < 7，例題 12-4c）",
+        ph: -Math.log10(h),
+        formula: `c_HB = ${(p.C0*p.V0).toFixed(3)} / ${Vtot.toFixed(2)} = ${cHB.toFixed(5)} M；[H₃O⁺] ≈ √(Kₐ · c_HB) = ${fmtSci(h)} M`,
+        note: "弱鹼滴定當量點呈酸性 (pH < 7)，必須選用甲基紅、溴甲酚綠等酸性變色範圍指示劑！"
+      };
+    } else {
+      const cHCl = (p.Ct * V - p.C0 * p.V0) / Vtot;
+      return {
+        stage: "階段四：過當量點（過量強酸主導，例題 12-4d）",
+        ph: -Math.log10(cHCl),
+        formula: `[H₃O⁺] ≈ c_HCl = (${(p.Ct*V).toFixed(3)} − ${(p.C0*p.V0).toFixed(3)}) / ${Vtot.toFixed(2)} = ${fmtSci(cHCl)} M`,
+        note: "過量強酸抑制共軛弱酸解離。"
+      };
+    }
+  }
+
+  if (p.sys === "DA_SB") {
+    const v1 = veqs[0], v2 = veqs[1];
+    if (V < eps) {
+      // Quadratic for Ka1
+      const hSimp = Math.sqrt(p.Ka1 * p.C0);
+      const hQuad = (-p.Ka1 + Math.sqrt(p.Ka1 * p.Ka1 + 4 * p.Ka1 * p.C0)) / 2;
+      return {
+        stage: "起始點：第一段解離主導（例題 13-9 Initial pH）",
+        ph: -Math.log10(hQuad),
+        formula: `[H₃O⁺]² + Kₐ₁[H₃O⁺] − Kₐ₁c₀ = 0 ⇒ [H₃O⁺] = ${fmtSci(hQuad)} M（若直接 √(Kₐ₁c₀) 則為 pH ${(-Math.log10(hSimp)).toFixed(2)}）`,
+        note: "當 Kₐ₁ 較大（如順丁烯二酸 1.3×10⁻²）時，必須解一元二次方程式，不能直接用 √(Kₐ₁c₀)！"
+      };
+    } else if (V < v1 - eps) {
+      const cH2A = (p.C0 * p.V0 - p.Ct * V) / Vtot;
+      const cHA = (p.Ct * V) / Vtot;
+      const h = p.Ka1 * (cH2A / cHA);
+      return {
+        stage: "第一緩衝區：H₂A / HA⁻ 共存",
+        ph: -Math.log10(h),
+        formula: `簡單緩衝近似：[H₃O⁺] ≈ Kₐ₁ · (c_H₂A / c_NaHA) = ${fmtSci(h)} M`,
+        note: "注意：若 Kₐ₁ 較大（如順丁烯二酸 V=5 mL，講義 Slide 29）或極靠近第一當量點（V=24.9 mL，Slide 30），[H₃O⁺] 不可忽略，簡單緩衝式會偏離精確解！"
+      };
+    } else if (Math.abs(V - v1) <= eps) {
+      const cNaHA = (p.C0 * p.V0) / Vtot;
+      const hEq1315 = Math.sqrt((p.Ka2 * cNaHA + KW) / (1 + cNaHA / p.Ka1));
+      const phSimp = 0.5 * (-Math.log10(p.Ka1) - Math.log10(p.Ka2));
+      return {
+        stage: "第一當量點：兩性鹽 NaHA 溶液（Eq. 13-15）",
+        ph: -Math.log10(hEq1315),
+        formula: `Eq. 13-15：[H₃O⁺] = √[(Kₐ₂·c_NaHA + Kw) / (1 + c_NaHA/Kₐ₁)] = ${fmtSci(hEq1315)} M（最簡式 ½(pKₐ₁+pKₐ₂) = ${phSimp.toFixed(2)}）`,
+        note: `c_NaHA / Kₐ₁ = ${(cNaHA/p.Ka1).toFixed(2)}。當此比值不夠大時，講義 Eq. 13-15 明顯比最簡式 ½(pKₐ₁+pKₐ₂) 準確（講義 Slide 32）！`
+      };
+    } else if (V < v2 - eps) {
+      const cHA = (p.C0 * p.V0 - (p.Ct * V - p.C0 * p.V0)) / Vtot;
+      const cA2 = (p.Ct * V - p.C0 * p.V0) / Vtot;
+      const h = p.Ka2 * (cHA / cA2);
+      return {
+        stage: Math.abs(V - 1.5 * v1) < 0.02 ? "第二半當量點 (pH ≈ pKₐ₂)" : "第二緩衝區：HA⁻ / A²⁻ 共存",
+        ph: -Math.log10(h),
+        formula: `[H₃O⁺] ≈ Kₐ₂ · (c_NaHA / c_Na₂A) = ${fmtSci(h)} M`,
+        note: "第二緩衝區由 Kₐ₂ 主導（講義 Slide 35）。"
+      };
+    } else if (Math.abs(V - v2) <= eps) {
+      const cA2 = (p.C0 * p.V0) / Vtot;
+      const Kb1 = KW / p.Ka2;
+      const oh = Math.sqrt(Kb1 * cA2);
+      return {
+        stage: "第二當量點：二價鹼鹽 Na₂A 水解（Slide 37）",
+        ph: 14.00 + Math.log10(oh),
+        formula: `Kb₁ = Kw / Kₐ₂ = ${fmtSci(Kb1)}；[OH⁻] ≈ √(Kb₁ · c_Na₂A) = ${fmtSci(oh)} M`,
+        note: "第二當量點 pH 突躍通常比第一當量點更明顯（若 Kₐ₂ > 10⁻⁸），適合用酚酞指示終點。"
+      };
+    } else {
+      const cNaOH = (p.Ct * V - 2 * p.C0 * p.V0) / Vtot;
+      return {
+        stage: "過第二當量點：過量強鹼 NaOH 主導（Slide 39）",
+        ph: 14.00 + Math.log10(cNaOH),
+        formula: `[OH⁻] ≈ c_NaOH = ${fmtSci(cNaOH)} M`,
+        note: "若剛過當量點極微量（如 50.01 mL，Slide 38），仍需同時計入 A²⁻ 水解貢獻；超過數滴後即由過量 NaOH 主導。"
+      };
+    }
+  }
+
+  // General fallback for TA_SB, MIX_SA_WA, CARB_SA using exact solver + clear explanation
+  const exactPH = solveExactPH(V, p);
+  if (p.sys === "MIX_SA_WA") {
+    const [v1, v2] = veqs;
+    let st = "混合酸滴定階段", fm = "", nt = "";
+    if (V < v1 - 0.5) {
+      const cHCl = (p.C0 * p.V0 - p.Ct * V) / Vtot;
+      const phA = -Math.log10(cHCl);
+      return {
+        stage: "第一階段初期：強酸抑制弱酸解離（例題 13-1）",
+        ph: phA,
+        formula: `[H₃O⁺] = c_HCl + [A⁻] ≈ c_HCl = ${fmtSci(cHCl)} M`,
+        note: "初期強酸 HCl 大量存在，強烈抑制弱酸 HA 解離（[A⁻] ≪ c_HCl）；但接近第一當量點（如 V=29 mL，例題 13-2）時必須聯立解二次式！"
+      };
+    } else if (V <= v1 + 0.5) {
+      return {
+        stage: "第一當量點附近：HCl 將耗盡，必須計入 HA 解離（例題 13-2）",
+        ph: exactPH,
+        formula: `[H₃O⁺] = c_HCl + Kₐ·c_HA / ([H₃O⁺] + Kₐ) ⇒ 解二次方程式得 pH = ${exactPH.toFixed(2)}`,
+        note: "講義例題 13-2 核心考點：接近第一終點時 HCl 濃度很低，對 HA 的抑制減弱，兩者對 [H₃O⁺] 貢獻相當！"
+      };
+    } else if (V < v2 - eps) {
+      const nHA = (p.C0 + p.C2) * p.V0 - p.Ct * V;
+      const nA = p.Ct * V - p.C0 * p.V0;
+      const h = p.Ka1 * (nHA / nA);
+      return {
+        stage: "第二階段：HCl 已完全中和，進入 HA / A⁻ 緩衝區",
+        ph: -Math.log10(h),
+        formula: `[H₃O⁺] ≈ Kₐ · (c_HA / c_NaA) = ${fmtSci(h)} M`,
+        note: "只有當弱酸 Kₐ 介於 10⁻⁴ ～ 10⁻⁸ 時，曲線才會呈現兩個可區分的終點（Ch.13 Slide 10）。"
+      };
+    } else {
+      return {
+        stage: Math.abs(V - v2) <= eps ? "第二當量點：全部轉為 NaA" : "過第二當量點：過量強鹼主導",
+        ph: exactPH,
+        formula: `精確電荷平衡解 pH = ${exactPH.toFixed(2)}`,
+        note: "第二終點可精確定量總酸量 (HCl + HA)。"
+      };
+    }
+  }
+
+  if (p.sys === "TA_SB") {
+    const [v1, v2, v3] = veqs;
+    let st = V < v1 - eps ? "第一緩衝區 (H₃A / H₂A⁻)" :
+             Math.abs(V - v1) <= eps ? "第一當量點 (兩性鹽 NaH₂PO₄, 例題 13-7)" :
+             V < v2 - eps ? "第二緩衝區 (H₂A⁻ / HA²⁻, 例題 13-4)" :
+             Math.abs(V - v2) <= eps ? "第二當量點 (兩性鹽 Na₂HPO₄, 例題 13-6)" :
+             "第二當量點後（Kₐ₃ = 4.5×10⁻¹³ 太小，第三終點無法在水溶液中觀察！）";
+    let approxPH = exactPH;
+    let fm = `電荷與質量平衡精確解：pH = ${exactPH.toFixed(2)}`;
+    if (Math.abs(V - v1) <= eps) {
+      const c = (p.C0 * p.V0) / Vtot;
+      const h = Math.sqrt((p.Ka2 * c + KW) / (1 + c / p.Ka1));
+      approxPH = -Math.log10(h);
+      fm = `Eq. 13-15 (例題 13-7)：[H₃O⁺] = √[(Kₐ₂c + Kw)/(1 + c/Kₐ₁)] = ${fmtSci(h)} M`;
+    } else if (Math.abs(V - v2) <= eps) {
+      const c = (p.C0 * p.V0) / Vtot;
+      const h = Math.sqrt((p.Ka3 * c + KW) / (1 + c / p.Ka2));
+      approxPH = -Math.log10(h);
+      fm = `Eq. 13-15 (例題 13-6)：[H₃O⁺] = √[(Kₐ₃c + Kw)/(1 + c/Kₐ₂)] = ${fmtSci(h)} M`;
+    }
+    return {
+      stage: st,
+      ph: approxPH,
+      formula: fm,
+      note: "磷酸 H₃PO₄ 的 Kₐ₁/Kₐ₂ > 10⁴ 且 Kₐ₂ > 10⁻⁸，故有兩個明顯終點；但 Kₐ₃ = 4.5×10⁻¹³ ≪ 10⁻⁸，第三顆質子太弱無法直接滴定（Ch.13 Slide 40 Curve A）！"
+    };
+  }
+
+  if (p.sys === "CARB_SA") {
+    return {
+      stage: "碳酸鹽雙指示劑滴定系統（Ch.13 Section 13F / Ch.14 Table 14-2）",
+      ph: exactPH,
+      formula: `CO₃²⁻ + H₃O⁺ → HCO₃⁻ (第一終點 pH ≈ 8.3，用酚酞)；HCO₃⁻ + H₃O⁺ → H₂CO₃/CO₂ (第二終點 pH ≈ 3.8，用溴甲酚綠)`,
+      note: "第二終點 pH 變化比第一終點陡峭；若在接近第二終點前短暫煮沸趕走 CO₂，冷卻後繼續滴定可獲得更尖銳的終點（講義 Fig. 14-1）！"
+    };
+  }
+
+  return { stage: "平衡計算", ph: exactPH, formula: `pH = ${exactPH.toFixed(2)}`, note: "" };
+}
+
+function fmtSci(val) {
+  if (!isFinite(val) || val <= 0) return "0";
+  if (val >= 0.01 && val < 100) return val.toFixed(4);
+  const exp = Math.floor(Math.log10(val));
+  const mant = val / Math.pow(10, exp);
+  const supMap = {'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  const expStr = String(exp).split('').map(c => supMap[c] || c).join('');
+  return `${mant.toFixed(2)} × 10${expStr}`;
+}
+
+function onSystemTypeChange() {
+  const sys = document.getElementById('sysType').value;
+  const wrapC2 = document.getElementById('wrapC2');
+  const wrapKa = document.getElementById('wrapKa');
+  const boxKa1 = document.getElementById('boxKa1');
+  const boxKa2 = document.getElementById('boxKa2');
+  const boxKa3 = document.getElementById('boxKa3');
+
+  wrapC2.style.display = (sys === "MIX_SA_WA" || sys === "CARB_SA") ? "block" : "none";
+  wrapKa.style.display = (sys === "SA_SB" || sys === "SB_SA") ? "none" : "grid";
+  boxKa1.style.display = "block";
+  boxKa2.style.display = (sys === "DA_SB" || sys === "TA_SB" || sys === "CARB_SA") ? "block" : "none";
+  boxKa3.style.display = (sys === "TA_SB") ? "block" : "none";
+
+  const lblC0 = document.getElementById('lblC0');
+  const lblC2 = document.getElementById('lblC2');
+  const lblCt = document.getElementById('lblCt');
+  const lblKa1 = document.getElementById('lblKa1');
+
+  if (sys === "SA_SB") {
+    lblC0.textContent = "強酸 HCl 濃度 C₀ (M)";
+    lblCt.textContent = "滴定劑 NaOH 濃度 Cₜ (M)";
+  } else if (sys === "SB_SA") {
+    lblC0.textContent = "強鹼 NaOH 濃度 C₀ (M)";
+    lblCt.textContent = "滴定劑 HCl 濃度 Cₜ (M)";
+  } else if (sys === "WA_SB") {
+    lblC0.textContent = "弱酸 HA 濃度 C₀ (M)";
+    lblCt.textContent = "滴定劑 NaOH 濃度 Cₜ (M)";
+    lblKa1.textContent = "弱酸 Kₐ";
+  } else if (sys === "WB_SA") {
+    lblC0.textContent = "弱鹼濃度 C₀ (M)";
+    lblCt.textContent = "滴定劑 HCl 濃度 Cₜ (M)";
+    lblKa1.textContent = "共軛酸 Kₐ (=Kw/Kb)";
+  } else if (sys === "MIX_SA_WA") {
+    lblC0.textContent = "強酸 HCl 濃度 C₀ (M)";
+    lblC2.textContent = "弱酸 HA 濃度 C₂ (M)";
+    lblCt.textContent = "滴定劑 NaOH 濃度 Cₜ (M)";
+    lblKa1.textContent = "弱酸 Kₐ";
+  } else if (sys === "DA_SB") {
+    lblC0.textContent = "雙質子酸 H₂A 濃度 (M)";
+    lblCt.textContent = "滴定劑 NaOH 濃度 (M)";
+    lblKa1.textContent = "Kₐ₁";
+  } else if (sys === "TA_SB") {
+    lblC0.textContent = "三質子酸 H₃A 濃度 (M)";
+    lblCt.textContent = "滴定劑 NaOH 濃度 (M)";
+    lblKa1.textContent = "Kₐ₁";
+  } else if (sys === "CARB_SA") {
+    lblC0.textContent = "Na₂CO₃ 濃度 C₀ (M)";
+    lblC2.textContent = "NaHCO₃ 濃度 C₂ (M)";
+    lblCt.textContent = "滴定劑 HCl 濃度 Cₜ (M)";
+    lblKa1.textContent = "H₂CO₃ Kₐ₁";
+  }
+  recomputeAll();
+}
+
+function applyPreset(key) {
+  const pr = PRESETS[key];
+  if (!pr) return;
+  document.getElementById('sysType').value = pr.sys;
+  document.getElementById('inpV0').value = pr.V0;
+  document.getElementById('inpC0').value = pr.C0;
+  document.getElementById('inpC2').value = pr.C2;
+  document.getElementById('inpCt').value = pr.Ct;
+  document.getElementById('inpKa1').value = pr.Ka1.toExponential(2);
+  if (pr.Ka2) document.getElementById('inpKa2').value = pr.Ka2.toExponential(2);
+  if (pr.Ka3) document.getElementById('inpKa3').value = pr.Ka3.toExponential(2);
+  document.getElementById('indSelect').value = pr.ind;
+  state.V = pr.Vinit;
+  onSystemTypeChange();
+  setVolume(pr.Vinit);
+}
+
+function recomputeAll() {
+  const p = getParams();
+  document.getElementById('pka1Text').textContent = `pKₐ₁ = ${(-Math.log10(p.Ka1)).toFixed(2)}`;
+  if (p.Ka2 > 0) document.getElementById('pka2Text').textContent = `pKₐ₂ = ${(-Math.log10(p.Ka2)).toFixed(2)}`;
+  if (p.Ka3 > 0) document.getElementById('pka3Text').textContent = `pKₐ₃ = ${(-Math.log10(p.Ka3)).toFixed(2)}`;
+
+  const veqs = getEquivalenceVolumes(p);
+  const maxVeq = veqs[veqs.length - 1] || 25;
+  state.maxV = Math.ceil(Math.max(maxVeq * 1.35, 10) / 5) * 5;
+
+  const slider = document.getElementById('sliderV');
+  slider.max = state.maxV;
+  document.getElementById('inpV').max = state.maxV;
+  if (state.V > state.maxV) state.V = maxVeq;
+
+  // Build dense curve points (adaptive around equivalence points)
+  const ptsSet = new Set();
+  const N = 280;
+  for (let i = 0; i <= N; i++) {
+    ptsSet.add(Number(((state.maxV * i) / N).toFixed(4)));
+  }
+  veqs.forEach(veq => {
+    [-2, -1, -0.5, -0.2, -0.1, -0.05, -0.02, -0.01, 0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2].forEach(d => {
+      const vv = Number((veq + d).toFixed(4));
+      if (vv >= 0 && vv <= state.maxV) ptsSet.add(vv);
+    });
+    const half = Number((0.5 * veq).toFixed(4));
+    if (half >= 0 && half <= state.maxV) ptsSet.add(half);
+  });
+
+  const sortedV = Array.from(ptsSet).sort((a, b) => a - b);
+  state.curveData = sortedV.map(v => {
+    const ph = solveExactPH(v, p);
+    const h = Math.pow(10, -ph);
+    let alphas = [1];
+    if (p.sys === "WA_SB" || p.sys === "WB_SA" || p.sys === "MIX_SA_WA") alphas = computeAlphas(h, 1, p.Ka1, 0, 0);
+    else if (p.sys === "DA_SB" || p.sys === "CARB_SA") alphas = computeAlphas(h, 2, p.Ka1, p.Ka2, 0);
+    else if (p.sys === "TA_SB") alphas = computeAlphas(h, 3, p.Ka1, p.Ka2, p.Ka3);
+    return { v, ph, alphas };
+  });
+
+  buildJumpButtons(p, veqs);
+  buildKeyPointsTable(p, veqs);
+  updateCurrentPointUI();
+  drawChart();
+}
+
+function buildJumpButtons(p, veqs) {
+  const box = document.getElementById('jumpBtns');
+  const btns = [{ label: "起始點 (0 mL)", v: 0 }];
+  if (veqs.length === 1) {
+    const veq = veqs[0];
+    if (p.sys === "WA_SB" || p.sys === "WB_SA") {
+      btns.push({ label: `半當量點 (${(0.5*veq).toFixed(2)} mL)`, v: 0.5 * veq });
+    }
+    if (veq > 0.2) btns.push({ label: `當量點前 (${(veq-0.1).toFixed(2)} mL)`, v: veq - 0.1 });
+    btns.push({ label: `★ 當量點 (${veq.toFixed(2)} mL)`, v: veq });
+    btns.push({ label: `當量點後 (${(veq+0.1).toFixed(2)} mL)`, v: veq + 0.1 });
+  } else {
+    veqs.forEach((veq, idx) => {
+      if (idx === 0 && (p.sys === "DA_SB" || p.sys === "TA_SB")) {
+        btns.push({ label: `半當量點1 (${(0.5*veq).toFixed(1)} mL)`, v: 0.5 * veq });
+      }
+      btns.push({ label: `★ 當量點${idx+1} (${veq.toFixed(2)} mL)`, v: veq });
+      if (idx === 0 && veqs[1] && (p.sys === "DA_SB" || p.sys === "TA_SB")) {
+        btns.push({ label: `半當量點2 (${(0.5*(veq+veqs[1])).toFixed(1)} mL)`, v: 0.5 * (veq + veqs[1]) });
+      }
+    });
+  }
+  box.innerHTML = btns.map(b =>
+    `<button class="btn-sm btn-jump" onclick="setVolume(${b.v.toFixed(4)})">${b.label}</button>`
+  ).join('');
+}
+
+function buildKeyPointsTable(p, veqs) {
+  const tbody = document.querySelector('#keyPointsTable tbody');
+  let vols = [0];
+  if (veqs.length === 1) {
+    const veq = veqs[0];
+    vols = [0, 0.2 * veq, 0.5 * veq, 0.8 * veq, Math.max(0, veq - 1), Math.max(0, veq - 0.1), veq, veq + 0.1, veq + 1, Math.min(state.maxV, veq * 1.2)];
+    // Also add 10.00 mL if V0=50 to match Table 12-2 & 12-3
+    if (p.V0 === 50) vols.push(10.00);
+  } else {
+    vols = [0];
+    veqs.forEach((veq, idx) => {
+      const prev = idx === 0 ? 0 : veqs[idx - 1];
+      vols.push(0.5 * (prev + veq));
+      if (veq - 0.1 > prev) vols.push(veq - 0.1);
+      vols.push(veq);
+      vols.push(veq + 0.1);
+    });
+    vols.push(Math.min(state.maxV, veqs[veqs.length - 1] * 1.15));
+  }
+  const uniq = Array.from(new Set(vols.map(v => Number(v.toFixed(2))))).filter(v => v >= 0 && v <= state.maxV).sort((a, b) => a - b);
+
+  tbody.innerHTML = uniq.map(v => {
+    const exact = solveExactPH(v, p);
+    const approxObj = solveTextbookApprox(v, p);
+    const diff = Math.abs(exact - approxObj.ph);
+    const h = Math.pow(10, -exact);
+    const isAct = Math.abs(v - state.V) < 0.015 ? "active-row" : "";
+    return `<tr class="${isAct}" onclick="setVolume(${v})">
+      <td>${v.toFixed(2)}</td>
+      <td>${approxObj.stage.replace(/^階段.：/, '')}</td>
+      <td>${approxObj.ph.toFixed(2)}</td>
+      <td style="color:var(--primary-dark);font-weight:700;">${exact.toFixed(2)}</td>
+      <td>${fmtSci(h)}</td>
+      <td>${diff < 0.005 ? "<span style='color:var(--success)'>0.00 (完全一致)</span>" : (diff > 0.08 ? `<span style='color:var(--danger);font-weight:700;'>${diff.toFixed(2)} (近似失效!)</span>` : diff.toFixed(2))}</td>
+    </tr>`;
+  }).join('');
+}
+
+function setVolume(val) {
+  let v = parseFloat(val);
+  if (isNaN(v)) v = 0;
+  v = Math.max(0, Math.min(state.maxV, v));
+  state.V = v;
+  document.getElementById('sliderV').value = v;
+  document.getElementById('inpV').value = v.toFixed(2);
+  updateCurrentPointUI();
+  drawChart();
+}
+
+function stepVolume(delta) {
+  setVolume(Number((state.V + delta).toFixed(2)));
+}
+
+function updateCurrentPointUI() {
+  const p = getParams();
+  const V = state.V;
+  const exactPH = solveExactPH(V, p);
+  const h = Math.pow(10, -exactPH);
+  const veqs = getEquivalenceVolumes(p);
+  const approx = solveTextbookApprox(V, p);
+
+  document.getElementById('buretReadout').textContent = `${V.toFixed(2)} mL`;
+  document.getElementById('kpiV').textContent = `${V.toFixed(2)} mL`;
+  document.getElementById('kpiProgress').textContent = `相對第一當量點：${((V / veqs[0]) * 100).toFixed(1)}%`;
+  document.getElementById('kpiPH').textContent = exactPH.toFixed(2);
+  document.getElementById('kpiH3O').textContent = `[H₃O⁺] = ${fmtSci(h)} M`;
+
+  if (veqs.length === 1) {
+    const pheq = solveExactPH(veqs[0], p);
+    document.getElementById('kpiVeq').textContent = `${veqs[0].toFixed(2)} mL`;
+    document.getElementById('kpiPHeq').textContent = `當量點 pH = ${pheq.toFixed(2)}`;
+  } else {
+    document.getElementById('kpiVeq').textContent = veqs.map(x => x.toFixed(1)).join(' / ') + ' mL';
+    const pheqs = veqs.map(x => solveExactPH(x, p).toFixed(2));
+    document.getElementById('kpiPHeq').textContent = `當量點 pH = ${pheqs.join(' / ')}`;
+  }
+
+  const shortStage = approx.stage.split('（')[0].replace(/^階段.：/, '');
+  document.getElementById('kpiStageShort').textContent = shortStage;
+  document.getElementById('stageBadge').textContent = approx.stage.split('（')[0];
+
+  // Dominant species display
+  let domText = "水與電解質離子";
+  if (p.sys === "WA_SB" || p.sys === "WB_SA" || p.sys === "MIX_SA_WA") {
+    const al = computeAlphas(h, 1, p.Ka1, 0, 0);
+    domText = `α₀(酸型)=${(al[0]*100).toFixed(1)}%, α₁(鹼型)=${(al[1]*100).toFixed(1)}%`;
+  } else if (p.sys === "DA_SB" || p.sys === "CARB_SA") {
+    const al = computeAlphas(h, 2, p.Ka1, p.Ka2, 0);
+    domText = `α₀=${(al[0]*100).toFixed(0)}%, α₁=${(al[1]*100).toFixed(0)}%, α₂=${(al[2]*100).toFixed(0)}%`;
+  } else if (p.sys === "TA_SB") {
+    const al = computeAlphas(h, 3, p.Ka1, p.Ka2, p.Ka3);
+    domText = `α₀=${(al[0]*100).toFixed(0)}%, α₁=${(al[1]*100).toFixed(0)}%, α₂=${(al[2]*100).toFixed(0)}%, α₃=${(al[3]*100).toFixed(0)}%`;
+  }
+  document.getElementById('kpiDominant').textContent = domText;
+
+  // Step breakdown HTML
+  const diff = Math.abs(exactPH - approx.ph);
+  document.getElementById('stepBreakdownContent').innerHTML = `
+    <div class="formula-box">
+      <div style="font-weight:700;color:var(--primary-dark);margin-bottom:4px;">${approx.stage}</div>
+      <div class="formula-math">${approx.formula}</div>
+      <div style="font-size:0.84rem;color:#334155;">💡 <strong>查證與物理意義：</strong>${approx.note}</div>
+    </div>
+    <div class="verify-compare">
+      <div class="verify-item">
+        <div style="color:var(--muted);font-size:0.78rem;font-weight:700;">課堂講義階段公式計算值</div>
+        <div style="font-size:1.22rem;font-weight:800;color:#1e293b;margin-top:2px;">pH = ${approx.ph.toFixed(2)}</div>
+      </div>
+      <div class="verify-item" style="border-color:#93c5fd;background:#eff6ff;">
+        <div style="color:#1e40af;font-size:0.78rem;font-weight:700;">完整電荷平衡與質量平衡精確解</div>
+        <div style="font-size:1.22rem;font-weight:800;color:var(--primary-dark);margin-top:2px;">pH = ${exactPH.toFixed(2)}
+          <span style="font-size:0.8rem;font-weight:600;margin-left:6px;color:${diff < 0.03 ? 'var(--success)' : 'var(--warn)'};">
+            (${diff < 0.005 ? '完全吻合' : '相差 ' + diff.toFixed(2) + ' pH 單位'})
+          </span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Highlight active row in table
+  document.querySelectorAll('#keyPointsTable tbody tr').forEach(tr => {
+    const rv = parseFloat(tr.children[0].textContent);
+    tr.classList.toggle('active-row', Math.abs(rv - V) < 0.015);
+  });
+
+  updateIndicatorUI(exactPH, p, veqs);
+}
+
+function findVolumeAtPH(targetPH) {
+  const data = state.curveData;
+  for (let i = 0; i < data.length - 1; i++) {
+    const y1 = data[i].ph - targetPH;
+    const y2 = data[i+1].ph - targetPH;
+    if (y1 === 0) return data[i].v;
+    if (y1 * y2 < 0) {
+      const t = Math.abs(y1) / (Math.abs(y1) + Math.abs(y2));
+      return data[i].v + t * (data[i+1].v - data[i].v);
+    }
+  }
+  return null;
+}
+
+function updateIndicatorUI(currentPH, p, veqs) {
+  if (currentPH === undefined) {
+    p = getParams();
+    currentPH = solveExactPH(state.V, p);
+    veqs = getEquivalenceVolumes(p);
+  }
+  const indKey = document.getElementById('indSelect').value;
+  const ind = INDICATORS[indKey];
+
+  // Calculate color blend fraction fBase = 1 / (1 + 10^(pKa - pH))
+  const fBase = 1 / (1 + Math.pow(10, ind.pka - currentPH));
+  const r = Math.round(ind.cAcid[0] * (1 - fBase) + ind.cBase[0] * fBase);
+  const g = Math.round(ind.cAcid[1] * (1 - fBase) + ind.cBase[1] * fBase);
+  const b = Math.round(ind.cAcid[2] * (1 - fBase) + ind.cBase[2] * fBase);
+  const a = (ind.cAcid[3] * (1 - fBase) + ind.cBase[3] * fBase).toFixed(2);
+  document.getElementById('flaskLiquid').setAttribute('fill', `rgba(${r},${g},${b},${a})`);
+
+  let colorState = "";
+  if (currentPH <= ind.min) colorState = `${ind.acidName}（純酸色區，pH ≤ ${ind.min}）`;
+  else if (currentPH >= ind.max) colorState = `${ind.baseName}（純鹼色區，pH ≥ ${ind.max}）`;
+  else colorState = `${ind.acidName} ⇄ ${ind.baseName} 過渡色（變色範圍內！）`;
+
+  document.getElementById('flaskColorTitle').textContent = `目前錐形瓶顏色：${colorState}`;
+  const ratio = Math.pow(10, currentPH - ind.pka);
+  document.getElementById('flaskRatioText').textContent = `[In⁻]/[HIn] ≈ ${ratio >= 100 ? '> 100' : (ratio <= 0.01 ? '< 0.01' : ratio.toFixed(2))}（講義判準：≤0.1 呈酸色，≥10 呈鹼色）`;
+
+  // Evaluate indicator suitability against closest equivalence point
+  const midIndPH = 0.5 * (ind.min + ind.max);
+  const vEnd = findVolumeAtPH(midIndPH);
+  const verdictBox = document.getElementById('indVerdict');
+
+  // Choose target equivalence point (for polyprotic/mixtures pick closestveq)
+  let targetVeq = veqs[0];
+  let idxEq = 1;
+  if (vEnd !== null && veqs.length > 1) {
+    let bestD = Infinity;
+    veqs.forEach((vq, i) => {
+      if (Math.abs(vq - vEnd) < bestD) { bestD = Math.abs(vq - vEnd); targetVeq = vq; idxEq = i + 1; }
+    });
+  }
+  const phEq = solveExactPH(targetVeq, p);
+  const vLo = findVolumeAtPH(ind.min);
+  const vHi = findVolumeAtPH(ind.max);
+
+  if (vEnd === null) {
+    verdictBox.className = "ind-verdict verdict-bad";
+    verdictBox.innerHTML = `✗ 不適用：此滴定全程 pH 未經過 ${ind.name.split(' ')[0]} 的變色中點 (pH ${midIndPH.toFixed(1)})，無法觀察終點！`;
+  } else {
+    const relErr = ((vEnd - targetVeq) / targetVeq) * 100;
+    const spanV = (vLo !== null && vHi !== null) ? Math.abs(vHi - vLo) : 99;
+    const eqLabel = veqs.length > 1 ? `第 ${idxEq} 當量點 (${targetVeq.toFixed(2)} mL, pH=${phEq.toFixed(2)})` : `當量點 (${targetVeq.toFixed(2)} mL, pH=${phEq.toFixed(2)})`;
+
+    if (Math.abs(relErr) <= 0.5 && spanV <= 0.6) {
+      verdictBox.className = "ind-verdict verdict-ok";
+      verdictBox.innerHTML = `✓ 非常適用！對準${eqLabel}：變色體積約 ${vEnd.toFixed(2)} mL（固定誤差僅 ${relErr >= 0 ? '+' : ''}${relErr.toFixed(2)}%，變色橫跨 ${spanV.toFixed(2)} mL，終點極敏銳）。`;
+    } else if (Math.abs(relErr) <= 2.0 && spanV <= 2.0) {
+      verdictBox.className = "ind-verdict verdict-warn";
+      verdictBox.innerHTML = `△ 勉強可用但有輕微誤差：對準${eqLabel}，變色體積約 ${vEnd.toFixed(2)} mL（相對誤差 ${relErr >= 0 ? '+' : ''}${relErr.toFixed(2)}%，完全變色需 ${spanV.toFixed(2)} mL，不定誤差較大）。`;
+    } else {
+      verdictBox.className = "ind-verdict verdict-bad";
+      verdictBox.innerHTML = `✗ 不適用（會產生嚴重固定誤差 Determinate Error）！${eqLabel}，但此指示劑在約 ${vEnd.toFixed(2)} mL 就變色（體積誤差高達 ${relErr >= 0 ? '+' : ''}${relErr.toFixed(1)}%）。`;
+    }
+  }
+}
+
+function setChartMode(mode, btn) {
+  state.chartMode = mode;
+  document.querySelectorAll('.mode-pill').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  drawChart();
+}
+
+// High-DPI Interactive Canvas Renderer
+function drawChart() {
+  const canvas = document.getElementById('mainCanvas');
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (rect.width < 10) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const W = rect.width, H = rect.height;
+  const pad = { l: 56, r: 28, t: 24, b: 44 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+
+  ctx.clearRect(0, 0, W, H);
+  const p = getParams();
+  const veqs = getEquivalenceVolumes(p);
+
+  if (state.chartMode === "ph") {
+    const xToPx = v => pad.l + (v / state.maxV) * pw;
+    const yToPx = y => pad.t + ((14 - y) / 14) * ph;
+
+    // Indicator bands
+    const show3 = document.getElementById('chkShow3Bands').checked;
+    const selKey = document.getElementById('indSelect').value;
+    const bandsToDraw = show3 ? ["phth", "btb", "bcg"] : [selKey];
+    if (show3 && !bandsToDraw.includes(selKey)) bandsToDraw.push(selKey);
+
+    bandsToDraw.forEach(k => {
+      const ind = INDICATORS[k];
+      const yTop = yToPx(ind.max);
+      const yBot = yToPx(ind.min);
+      const grad = ctx.createLinearGradient(0, yTop, 0, yBot);
+      const cb = ind.cBase, ca = ind.cAcid;
+      grad.addColorStop(0, `rgba(${cb[0]},${cb[1]},${cb[2]},0.22)`);
+      grad.addColorStop(1, `rgba(${ca[0]===255?226:ca[0]},${ca[1]===255?232:ca[1]},${ca[2]===255?240:ca[2]},0.22)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(pad.l, yTop, pw, yBot - yTop);
+      if (k === selKey) {
+        ctx.strokeStyle = "rgba(30,58,138,0.45)";
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(pad.l, yTop, pw, yBot - yTop);
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = "#334155";
+      ctx.font = "600 11px 'Microsoft JhengHei', sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`${ind.name.split(' ')[0]} (${ind.min}–${ind.max})`, pad.l + pw - 6, yTop + 13);
+    });
+
+    // Grid
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    ctx.font = "11px sans-serif";
+    ctx.fillStyle = "#475569";
+    for (let y = 0; y <= 14; y += 2) {
+      const py = yToPx(y);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+      ctx.textAlign = "right";
+      ctx.fillText(y.toFixed(0), pad.l - 8, py + 4);
+    }
+    const xStep = state.maxV <= 40 ? 5 : 10;
+    for (let x = 0; x <= state.maxV; x += xStep) {
+      const px = xToPx(x);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillText(x.toString(), px, pad.t + ph + 16);
+    }
+
+    // Equivalence vertical dashed lines
+    veqs.forEach((vq, idx) => {
+      if (vq <= state.maxV) {
+        const px = xToPx(vq);
+        ctx.strokeStyle = "#dc2626";
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        const eqPH = solveExactPH(vq, p);
+        const py = yToPx(eqPH);
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = "700 11px 'Microsoft JhengHei', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`Veq${veqs.length>1?idx+1:''} (${vq.toFixed(1)}mL, pH ${eqPH.toFixed(2)})`, Math.min(px + 6, pad.l + pw - 135), Math.max(pad.t + 14, py - 6));
+      }
+    });
+
+    // Main titration curve
+    ctx.strokeStyle = "#1d4ed8";
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    state.curveData.forEach((pt, i) => {
+      const px = xToPx(pt.v);
+      const py = yToPx(Math.max(0, Math.min(14, pt.ph)));
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    // Current Volume Marker
+    const curPH = solveExactPH(state.V, p);
+    const cx = xToPx(state.V);
+    const cy = yToPx(Math.max(0, Math.min(14, curPH)));
+    ctx.strokeStyle = "#0f766e";
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(cx, pad.t + ph); ctx.lineTo(cx, cy); ctx.lineTo(pad.l, cy); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#0f766e";
+    ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+    // Axes border & labels
+    drawAxesBox(ctx, pad, pw, ph, `加入滴定劑體積 V (mL)`, "溶液 pH");
+  }
+
+  else if (state.chartMode === "alpha_v") {
+    const xToPx = v => pad.l + (v / state.maxV) * pw;
+    const yToPx = a => pad.t + (1 - a) * ph;
+    drawGrid01(ctx, pad, pw, ph, state.maxV, "加入滴定劑體積 V (mL)", "物種莫耳分率 α");
+
+    const colors = ["#dc2626", "#7c3aed", "#0284c7", "#15803d"];
+    const labels = getAlphaLabels(p.sys);
+    const nAlpha = state.curveData[0]?.alphas.length || 1;
+
+    for (let k = 0; k < nAlpha; k++) {
+      ctx.strokeStyle = colors[k % colors.length];
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      state.curveData.forEach((pt, i) => {
+        const px = xToPx(pt.v);
+        const py = yToPx(pt.alphas[k] || 0);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+    // Also overlay faint pH curve on secondary scale 0..14
+    ctx.strokeStyle = "rgba(15,23,42,0.32)";
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    state.curveData.forEach((pt, i) => {
+      const px = xToPx(pt.v);
+      const py = pad.t + ((14 - Math.max(0, Math.min(14, pt.ph))) / 14) * ph;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Current V line
+    const cx = xToPx(state.V);
+    ctx.strokeStyle = "#0f766e";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
+
+    drawLegend(ctx, pad, labels.slice(0, nAlpha), colors, "虛線：pH 滴定曲線");
+  }
+
+  else if (state.chartMode === "alpha_ph") {
+    const xToPx = phVal => pad.l + (phVal / 14) * pw;
+    const yToPx = a => pad.t + (1 - a) * ph;
+    drawGrid01(ctx, pad, pw, ph, 14, "溶液 pH", "物種莫耳分率 α (Distribution Diagram)");
+
+    const colors = ["#dc2626", "#7c3aed", "#0284c7", "#15803d"];
+    const labels = getAlphaLabels(p.sys);
+    const nProg = (p.sys === "TA_SB") ? 3 : ((p.sys === "DA_SB" || p.sys === "CARB_SA") ? 2 : 1);
+
+    for (let k = 0; k <= nProg; k++) {
+      ctx.strokeStyle = colors[k];
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 280; i++) {
+        const phVal = (14 * i) / 280;
+        const h = Math.pow(10, -phVal);
+        const al = computeAlphas(h, nProg, p.Ka1, p.Ka2, p.Ka3);
+        const px = xToPx(phVal);
+        const py = yToPx(al[k]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    const curPH = solveExactPH(state.V, p);
+    const cx = xToPx(Math.max(0, Math.min(14, curPH)));
+    ctx.strokeStyle = "#0f766e";
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#0f766e";
+    ctx.font = "700 11px 'Microsoft JhengHei', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(`目前 pH = ${curPH.toFixed(2)}`, Math.min(cx + 6, pad.l + pw - 95), pad.t + 16);
+
+    drawLegend(ctx, pad, labels.slice(0, nProg + 1), colors);
+  }
+
+  else if (state.chartMode === "deriv") {
+    // Compute first derivative |ΔpH/ΔV| and second derivative Δ²pH/ΔV² on uniform grid
+    const M = 350;
+    const dv = state.maxV / M;
+    const us = [];
+    for (let i = 0; i <= M; i++) {
+      const v = i * dv;
+      us.push({ v, ph: solveExactPH(v, p) });
+    }
+    const d1 = [];
+    let maxD1 = 0.1;
+    for (let i = 1; i < M; i++) {
+      const val = (us[i+1].ph - us[i-1].ph) / (2 * dv);
+      d1.push({ v: us[i].v, val: Math.abs(val), raw: val });
+      if (Math.abs(val) > maxD1) maxD1 = Math.abs(val);
+    }
+    maxD1 = Math.min(maxD1, 80); // cap extreme spikes for nice display
+
+    const xToPx = v => pad.l + (v / state.maxV) * pw;
+    const yToPx = y => pad.t + (1 - Math.min(y, maxD1) / maxD1) * ph;
+
+    // Grid
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+    ctx.font = "11px sans-serif"; ctx.fillStyle = "#475569";
+    for (let k = 0; k <= 4; k++) {
+      const val = (maxD1 * k) / 4;
+      const py = yToPx(val);
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+      ctx.textAlign = "right";
+      ctx.fillText(val.toFixed(1), pad.l - 8, py + 4);
+    }
+    const xStep = state.maxV <= 40 ? 5 : 10;
+    for (let x = 0; x <= state.maxV; x += xStep) {
+      const px = xToPx(x);
+      ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillText(x.toString(), px, pad.t + ph + 16);
+    }
+
+    ctx.strokeStyle = "#7c3aed";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    d1.forEach((pt, i) => {
+      const px = xToPx(pt.v);
+      const py = yToPx(pt.val);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    veqs.forEach(vq => {
+      if (vq <= state.maxV) {
+        const px = xToPx(vq);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "700 11px 'Microsoft JhengHei', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`反曲點尖峰 Veq = ${vq.toFixed(2)} mL`, px, pad.t + 15);
+      }
+    });
+
+    drawAxesBox(ctx, pad, pw, ph, "加入滴定劑體積 V (mL)", "|ΔpH / ΔV| 一階微分峰值找終點");
+  }
+}
+
+function getAlphaLabels(sys) {
+  if (sys === "SA_SB" || sys === "SB_SA") return ["強電解質完全解離 (α=1)"];
+  if (sys === "WA_SB" || sys === "MIX_SA_WA") return ["α₀ (HA 弱酸)", "α₁ (A⁻ 共軛鹼)"];
+  if (sys === "WB_SA") return ["α₀ (BH⁺/HA 共軛酸)", "α₁ (B/A⁻ 弱鹼)"];
+  if (sys === "DA_SB") return ["α₀ (H₂A)", "α₁ (HA⁻)", "α₂ (A²⁻)"];
+  if (sys === "CARB_SA") return ["α₀ (H₂CO₃/CO₂)", "α₁ (HCO₃⁻)", "α₂ (CO₃²⁻)"];
+  if (sys === "TA_SB") return ["α₀ (H₃A)", "α₁ (H₂A⁻)", "α₂ (HA²⁻)", "α₃ (A³⁻)"];
+  return ["α₀", "α₁"];
+}
+
+function drawGrid01(ctx, pad, pw, ph, maxX, xLabel, yLabel) {
+  ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+  ctx.font = "11px sans-serif"; ctx.fillStyle = "#475569";
+  for (let i = 0; i <= 5; i++) {
+    const a = i * 0.2;
+    const py = pad.t + (1 - a) * ph;
+    ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + pw, py); ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(a.toFixed(1), pad.l - 8, py + 4);
+  }
+  const xStep = maxX <= 14 ? 2 : (maxX <= 40 ? 5 : 10);
+  for (let x = 0; x <= maxX; x += xStep) {
+    const px = pad.l + (x / maxX) * pw;
+    ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillText(x.toString(), px, pad.t + ph + 16);
+  }
+  drawAxesBox(ctx, pad, pw, ph, xLabel, yLabel);
+}
+
+function drawAxesBox(ctx, pad, pw, ph, xLabel, yLabel) {
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(pad.l, pad.t, pw, ph);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "700 12px 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(xLabel, pad.l + pw / 2, pad.t + ph + 35);
+  ctx.save();
+  ctx.translate(16, pad.t + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText(yLabel, 0, 0);
+  ctx.restore();
+}
+
+function drawLegend(ctx, pad, labels, colors, extra) {
+  let x = pad.l + 12, y = pad.t + 16;
+  ctx.font = "700 11px 'Microsoft JhengHei', sans-serif";
+  ctx.textAlign = "left";
+  labels.forEach((lb, i) => {
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fillRect(x, y - 8, 14, 4);
+    ctx.fillText(lb, x + 18, y - 2);
+    x += ctx.measureText(lb).width + 34;
+  });
+  if (extra) {
+    ctx.fillStyle = "#475569";
+    ctx.fillText(extra, x, y - 2);
+  }
+}
+
+// Click/drag on canvas to scrub volume
+(function initCanvasInteraction() {
+  const canvas = document.getElementById('mainCanvas');
+  let dragging = false;
+  function handleEvent(e) {
+    if (state.chartMode === "alpha_ph") return;
+    const rect = canvas.getBoundingClientRect();
+    const padL = 56, padR = 28;
+    const pw = rect.width - padL - padR;
+    const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left - padL;
+    if (pw > 0) {
+      const frac = Math.max(0, Math.min(1, x / pw));
+      setVolume(Number((frac * state.maxV).toFixed(2)));
+    }
+  }
+  canvas.addEventListener('mousedown', e => { dragging = true; handleEvent(e); });
+  window.addEventListener('mousemove', e => { if (dragging) handleEvent(e); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  window.addEventListener('resize', drawChart);
+})();
+
+// ==================== QUIZ & RANDOM DRILL ====================
+const QUIZ_QUESTIONS = [
+  {
+    tag: "Ch.12 弱酸滴定與半當量點 (Slide 23–28)",
+    q: "1. 以 0.1000 M NaOH 滴定 50.00 mL 的 0.1000 M 某單質子弱酸 HA（Kₐ = 2.00 × 10⁻⁵，pKₐ = 4.70）。當加入 25.00 mL NaOH 時，溶液的 pH 值與性質為何？",
+    opts: [
+      "pH = 4.70，此時達半當量點，[HA] ≈ [A⁻]，且溶液緩衝容量達最大值",
+      "pH = 7.00，因為酸鹼恰好反應一半呈中性",
+      "pH = 2.85，仍由起始弱酸解離公式 √(Kₐ·c) 決定",
+      "pH = 8.70，因為生成的鹽類 A⁻ 水解呈鹼性"
+    ],
+    ans: 0,
+    exp: "加入 25.00 mL 時恰好中和一半弱酸（V = ½Veq = 25.00 mL，半當量點 Half-equivalence point），此時 c_HA = c_NaA，代入 [H₃O⁺] = Kₐ(c_HA/c_NaA) 得 pH = pKₐ = 4.70，且緩衝容量最大（講義 Ch.12 Slide 28）。"
+  },
+  {
+    tag: "Ch.12 弱酸滴定指示劑選擇 (Slide 25, 31)",
+    q: "2. 以 0.1000 M NaOH 滴定 50.00 mL 的 0.1000 M 醋酸 HOAc（Kₐ = 1.75 × 10⁻⁵），下列哪一種指示劑最適合用來判定目視滴定終點？",
+    opts: [
+      "溴甲酚綠 Bromocresol green（變色範圍 pH 3.8–5.4）",
+      "溴百里酚藍 Bromothymol blue（變色範圍 pH 6.2–7.6）",
+      "酚酞 Phenolphthalein（變色範圍 pH 8.3–10.0）",
+      "以上三種指示劑皆可，體積誤差都可忽略不計"
+    ],
+    ans: 2,
+    exp: "強鹼滴定弱酸時，當量點產物為共軛鹼醋酸鈉 (0.0500 M NaOAc)，水解使當量點 pH = 8.73 > 7（講義例題 12-3）。只有酚酞 (8.3–10.0) 的變色範圍涵蓋當量點陡峭區；溴甲酚綠與溴百里酚藍都會在當量點前的緩衝區提早變色，造成嚴重固定誤差（Ch.12 Slide 31）！"
+  },
+  {
+    tag: "Ch.12 濃度對滴定曲線與指示劑的影響 (Slide 18)",
+    q: "3. 比較「50 mL 0.0500 M HCl + 0.100 M NaOH (Curve A)」與稀釋一百倍的「50 mL 0.000500 M HCl + 0.00100 M NaOH (Curve B)」，下列敘述何者正確？",
+    opts: [
+      "兩者當量點皆為 pH 7.00，故酚酞、溴百里酚藍、溴甲酚綠在 Curve B 也全部適用",
+      "Curve B 在當量點附近的 pH 突躍幅度顯著縮小，三個指示劑中只有溴百里酚藍 (pH 6.2–7.6) 適用",
+      "稀釋後當量點 pH 會變成大於 8.5，因此只能用酚酞",
+      "稀釋不會改變當量點前與當量點後的 pH 曲線高度"
+    ],
+    ans: 1,
+    exp: "見講義 Ch.12 Slide 17–18 (Table 12-2 & Fig 12-4)：雖然強酸強鹼當量點仍為 pH 7.00，但濃度降至 10⁻³ M 時，24.90 mL 到 25.10 mL 的 pH 僅從 5.87 變到 8.12，酚酞 (8.3–10.0) 與溴甲酚綠 (3.8–5.4) 均超出突躍區，唯有溴百里酚藍 (6.2–7.6) 適用！"
+  },
+  {
+    tag: "Ch.12 弱鹼滴定當量點計算 (例題 12-4)",
+    q: "4. 以 0.1000 M HCl 滴定 50.00 mL 的 0.0500 M NaCN（HCN 之 Kₐ = 6.2 × 10⁻¹⁰），當量點 (25.00 mL HCl) 時溶液的 pH 值約為多少？",
+    opts: [
+      "pH = 7.00",
+      "pH = 8.66",
+      "pH = 5.34",
+      "pH = 2.88"
+    ],
+    ans: 2,
+    exp: "見講義 Ch.12 例題 12-4(c) (Slide 35)：當量點時 CN⁻ 完全轉變為弱酸 HCN，總體積 75.00 mL，故 c_HCN = (50.00×0.0500)/75.00 = 0.03333 M。[H₃O⁺] = √(Kₐ·c_HCN) = √(6.2×10⁻¹⁰ × 0.03333) = 4.55×10⁻⁶ M ⇒ pH = 5.34 < 7，需用酸性範圍指示劑！"
+  },
+  {
+    tag: "Ch.13 兩性鹽 pH 計算與近似條件 (Eq. 13-15 vs 13-16, Slide 22–24)",
+    q: "5. 雙質子酸 H₂A 滴定至第一當量點形成兩性鹽 NaHA 時，何時「不能」直接使用最簡公式 [H₃O⁺] = √(Kₐ₁Kₐ₂)（即 pH = ½(pKₐ₁ + pKₐ₂)）？",
+    opts: [
+      "只要是兩性鹽，在任何濃度與任何 Kₐ 下都一定可以使用 ½(pKₐ₁ + pKₐ₂)，完全沒有誤差",
+      "當 c_NaHA / Kₐ₁ 不夠大（非 ≫ 1），或 Kₐ₂·c_NaHA 與 Kw 數量級相當而不可忽略 Kw 時，必須改用講義 Eq. 13-15",
+      "只有當溫度不是 25 °C 時才不能用",
+      "當 Kₐ₁ > Kₐ₂ 時就不能用"
+    ],
+    ans: 1,
+    exp: "見講義 Ch.13 Slide 22–24 (例題 13-6、13-7、13-9)：Eq. 13-15 為 [H₃O⁺] = √[(Kₐ₂c + Kw)/(1 + c/Kₐ₁)]。例如 1.0×10⁻³ M Na₂HPO₄ (例題 13-6) 因 Kₐ₃c = 4.5×10⁻¹⁶ < Kw，若誤用最簡式會算出嚴重錯誤；順丁烯二酸 (例題 13-9) 因 Kₐ₁ = 1.3×10⁻² 較大，c/Kₐ₁ = 3.85 非遠大於 1，也需用 Eq. 13-15（pH 4.11 vs 4.06）。"
+  },
+  {
+    tag: "Ch.13 多質子酸出現多個終點的判準 (Slide 40)",
+    q: "6. 以 0.1000 M NaOH 滴定 25.00 mL 的 0.1000 M 磷酸 H₃PO₄（Kₐ₁ = 7.11×10⁻³, Kₐ₂ = 6.32×10⁻⁸, Kₐ₃ = 4.5×10⁻¹³），在水溶液中可觀察到幾個實用的目視滴定終點？為什麼？",
+    opts: [
+      "3 個終點，因為磷酸是三質子酸 (H₃PO₄)",
+      "2 個終點，因為 Kₐ₁/Kₐ₂ > 10⁴ 且 Kₐ₂ > 10⁻⁸，但第三步 Kₐ₃ = 4.5×10⁻¹³ 太小（遠小於 10⁻⁸），無法產生第三個 pH 突躍",
+      "1 個終點，因為 Kₐ₂ 也太小無法滴定",
+      "0 個終點，多質子酸都無法用酸鹼滴定"
+    ],
+    ans: 1,
+    exp: "見講義 Ch.13 Slide 40 (Fig. 13-4 Curve A)：多質子酸出現兩個可用終點的條件為相鄰 Kₐ 比值 > 10⁴ 且較弱酸的 Kₐ > 10⁻⁸。磷酸的 Kₐ₃ = 4.5×10⁻¹³ 酸性極弱（與水相當），故在 75 mL 處完全沒有突躍，僅在 25 mL 與 50 mL 出現兩個終點。"
+  },
+  {
+    tag: "Ch.13 強酸與弱酸混合液滴定 (例題 13-1 & 13-2)",
+    q: "7. 以 0.1000 M NaOH 滴定含 0.1200 M HCl 與 0.0800 M 弱酸 HA (Kₐ = 1.00×10⁻⁴) 的 25.00 mL 混合液（第一當量點為 30.00 mL）。在加入 29.00 mL NaOH 時（例題 13-2），應如何計算 [H₃O⁺]？",
+    opts: [
+      "直接令 [H₃O⁺] = 剩餘 c_HCl = 1.85×10⁻³ M 即可，弱酸 HA 解離完全可忽略",
+      "此時剩餘 HCl 濃度很低，對 HA 的抑制減弱，HCl 與 HA 貢獻的 H₃O⁺ 數量級相當，必須聯立 [H₃O⁺] = c_HCl + [A⁻] 解一元二次方程式",
+      "直接用緩衝溶液公式 [H₃O⁺] = Kₐ(c_HA/c_A⁻)",
+      "此時已經超過第一當量點，pH > 7"
+    ],
+    ans: 1,
+    exp: "見講義 Ch.13 例題 13-2 (Slide 8–9)：在滴定初期 (0 或 5 mL) 強酸完全抑制 HA；但在接近第一終點的 29.00 mL 時，c_HCl 僅剩 1.85×10⁻³ M，解二次式得 [H₃O⁺] = 3.03×10⁻³ M (pH = 2.52)，其中 HA 貢獻了 1.18×10⁻³ M，絕不可忽略！"
+  },
+  {
+    tag: "Ch.14 碳酸鹽混合液雙指示劑分析 (Table 14-2 & 例題 14-4)",
+    q: "8. 某未知鹼性水樣可能含 NaOH、Na₂CO₃、NaHCO₃ 單獨或合法共存組合。取 50.0 mL 水樣以 0.100 M HCl 滴定至酚酞終點需 22.1 mL (V_phth)；另取 50.0 mL 水樣滴定至溴甲酚綠終點需 48.4 mL (V_bcg)。此水樣的組成為何？",
+    opts: [
+      "只有 Na₂CO₃",
+      "NaOH 與 Na₂CO₃ 共存",
+      "Na₂CO₃ 與 NaHCO₃ 共存",
+      "NaOH 與 NaHCO₃ 共存"
+    ],
+    ans: 2,
+    exp: "見講義 Ch.14 Table 14-2 與例題 14-4 (Slide 29–32)：比較 V_phth (22.1 mL) 與 ½ V_bcg (24.2 mL)。因為 0 < V_phth < ½ V_bcg，代表除了 Na₂CO₃（第一段耗酸 22.1 mL、第二段亦耗酸 22.1 mL）外，第二段還多消耗了 48.4 − 2×22.1 = 4.2 mL HCl 用來滴定原本就存在的 NaHCO₃！故組成為 Na₂CO₃ + NaHCO₃。"
+  }
+];
+
+let quizState = {};
+function renderQuiz() {
+  const box = document.getElementById('quizContainer');
+  box.innerHTML = QUIZ_QUESTIONS.map((item, qi) => `
+    <div class="q-card" id="qcard-${qi}">
+      <span class="q-tag">${item.tag}</span>
+      <div class="q-title">${item.q}</div>
+      <div class="q-options">
+        ${item.opts.map((op, oi) => `
+          <div class="q-opt" id="qopt-${qi}-${oi}" onclick="answerQuiz(${qi}, ${oi})">
+            <span style="font-weight:700;">(${String.fromCharCode(65+oi)})</span>
+            <span>${op}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-exp" id="qexp-${qi}"><strong>📖 講義解析與查證：</strong>${item.exp}</div>
+    </div>
+  `).join('');
+  updateQuizScore();
+}
+
+function answerQuiz(qi, oi) {
+  if (quizState[qi] !== undefined) return;
+  quizState[qi] = oi;
+  const item = QUIZ_QUESTIONS[qi];
+  item.opts.forEach((_, idx) => {
+    const el = document.getElementById(`qopt-${qi}-${idx}`);
+    if (idx === item.ans) el.classList.add('correct');
+    else if (idx === oi) el.classList.add('wrong');
+  });
+  document.getElementById(`qexp-${qi}`).style.display = 'block';
+  updateQuizScore();
+  if (document.getElementById('scoreCardBox').style.display !== 'none') renderScoreCard();
+}
+
+function updateQuizScore() {
+  const answered = Object.keys(quizState).length;
+  let score = 0;
+  Object.keys(quizState).forEach(k => {
+    if (quizState[k] === QUIZ_QUESTIONS[k].ans) score++;
+  });
+  document.getElementById('quizScoreBoard').textContent = `目前得分：${score} / ${QUIZ_QUESTIONS.length}（已作答 ${answered} 題）`;
+}
+
+function resetQuiz() {
+  quizState = {};
+  renderQuiz();
+  document.getElementById('scoreCardBox').style.display = 'none';
+}
+
+// Random Calculation Drill Generator + Attempt History
+let currentDrill = null;
+let drillHistory = [];
+
+function generateDrill() {
+  // 50% chance: amphiprotic salt NaHA (Ch.13 Eq 13-15) to match polyprotic focus; 50% chance: weak acid 4-stage
+  const useAmphi = Math.random() < 0.5;
+  if (useAmphi) {
+    const salts = [
+      { name: "順丁烯二酸氫鈉 (NaHM)", c: 0.0500, Ka1: 1.30e-2, Ka2: 5.90e-7, ref: "Ch.13 例題 13-9 第一當量點" },
+      { name: "磷酸二氫鈉 (NaH₂PO₄)", c: 0.0100, Ka1: 7.11e-3, Ka2: 6.32e-8, ref: "Ch.13 例題 13-7" },
+      { name: "碳酸氫鈉 (NaHCO₃)", c: 0.1000, Ka1: 4.20e-7, Ka2: 4.69e-11, ref: "Ch.13 例題 13-8" },
+      { name: "鄰苯二甲酸氫鉀 (KHP)", c: 0.0500, Ka1: 1.12e-3, Ka2: 3.91e-6, ref: "Ch.13 兩性鹽 pH 計算" },
+      { name: "磷酸氫二鈉 (Na₂HPO₄)", c: 0.0010, Ka1: 6.32e-8, Ka2: 4.50e-13, ref: "Ch.13 例題 13-6 (需保留 Kw!)" }
+    ];
+    const s = salts[Math.floor(Math.random() * salts.length)];
+    const cVal = [s.c, s.c * 2, s.c * 0.5][Math.floor(Math.random() * 3)];
+    const hEq1315 = Math.sqrt((s.Ka2 * cVal + KW) / (1 + cVal / s.Ka1));
+    const exactPH = -Math.log10(hEq1315);
+    const simpPH = 0.5 * (-Math.log10(s.Ka1) - Math.log10(s.Ka2));
+
+    currentDrill = {
+      kind: "amphi",
+      titleShort: `${cVal.toFixed(4)} M ${s.name} 兩性鹽 pH`,
+      s, cVal, exactPH,
+      approx: {
+        stage: `兩性鹽溶液平衡（對應講義 ${s.ref}）`,
+        ph: exactPH,
+        formula: `Eq. 13-15：[H₃O⁺] = √[(Kₐ₂·c + Kw) / (1 + c/Kₐ₁)] = ${fmtSci(hEq1315)} M（對照最簡式 ½(pKₐ₁+pKₐ₂) = ${simpPH.toFixed(2)}）`
+      }
+    };
+    document.getElementById('drillProblemText').innerHTML =
+      `【隨機計算題・兩性鹽專題】於 25 °C 下，求濃度為 <strong>${cVal.toFixed(4)} M 的 ${s.name}</strong> 水溶液之 <strong>pH 值</strong>。<br>` +
+      `已知相關解離常數為 <strong>K₁ = ${fmtSci(s.Ka1)}</strong>、<strong>K₂ = ${fmtSci(s.Ka2)}</strong>（K_w = 1.00 × 10⁻¹⁴）。<br>` +
+      `<span style="font-size:0.84rem;color:var(--warn);">💡 提示：請先檢查 c / K₁ 是否遠大於 1 以及 K₂·c 是否遠大於 K_w，決定應使用講義完整式 Eq. 13-15 或最簡式 Eq. 13-16！</span>`;
+    document.getElementById('drillAns').value = "";
+    document.getElementById('drillFeedback').style.display = "none";
+    return;
+  }
+
+  const acids = [
+    { name: "醋酸 (HOAc)", Ka: 1.75e-5 },
+    { name: "甲酸 (HCOOH)", Ka: 1.80e-4 },
+    { name: "苯甲酸 (C₆H₅COOH)", Ka: 6.28e-5 },
+    { name: "次氯酸 (HOCl)", Ka: 3.00e-8 },
+    { name: "氫氟酸 (HF)", Ka: 6.80e-4 }
+  ];
+  const ac = acids[Math.floor(Math.random() * acids.length)];
+  const V0 = [25.00, 40.00, 50.00][Math.floor(Math.random() * 3)];
+  const C0 = [0.0500, 0.0800, 0.1000, 0.1200][Math.floor(Math.random() * 4)];
+  const Ct = [0.0500, 0.1000, 0.2000][Math.floor(Math.random() * 3)];
+  const Veq = (C0 * V0) / Ct;
+
+  const stageType = Math.floor(Math.random() * 4);
+  let V = 0;
+  if (stageType === 0) V = 0.00;
+  else if (stageType === 1) {
+    const frac = [0.25, 0.4, 0.5, 0.6, 0.75][Math.floor(Math.random() * 5)];
+    V = Number((Veq * frac).toFixed(2));
+  } else if (stageType === 2) V = Number(Veq.toFixed(2));
+  else V = Number((Veq + [1.00, 2.00, 5.00][Math.floor(Math.random() * 3)]).toFixed(2));
+
+  const p = { sys: "WA_SB", V0, C0, C2: 0, Ct, Ka1: ac.Ka, Ka2: 0, Ka3: 0 };
+  const exactPH = solveExactPH(V, p);
+  const approx = solveTextbookApprox(V, p);
+
+  currentDrill = {
+    kind: "titration",
+    titleShort: `${V0}mL ${C0}M ${ac.name} + ${V}mL ${Ct}M NaOH`,
+    ac, V0, C0, Ct, V, Veq, p, exactPH, approx
+  };
+  document.getElementById('drillProblemText').innerHTML =
+    `【隨機計算題・滴定四階段】於 25 °C 下，以 <strong>${Ct.toFixed(4)} M NaOH</strong> 標準溶液滴定 <strong>${V0.toFixed(2)} mL 的 ${C0.toFixed(4)} M ${ac.name}</strong>（Kₐ = ${fmtSci(ac.Ka)}，pKₐ = ${(-Math.log10(ac.Ka)).toFixed(2)}）。<br>` +
+    `請問當滴定管加入 <strong>V = ${V.toFixed(2)} mL</strong> 的 NaOH 時，溶液的 <strong>pH 值</strong>為何？（提示：先算當量點體積 Vₑq，判斷處於哪一階段！）`;
+  document.getElementById('drillAns').value = "";
+  document.getElementById('drillFeedback').style.display = "none";
+}
+
+function checkDrill() {
+  if (!currentDrill) return;
+  const userVal = parseFloat(document.getElementById('drillAns').value);
+  const fb = document.getElementById('drillFeedback');
+  fb.style.display = "block";
+  const target = currentDrill.exactPH;
+  const targetApprox = currentDrill.approx.ph;
+
+  const ok = !isNaN(userVal) && (Math.abs(userVal - target) <= 0.05 || Math.abs(userVal - targetApprox) <= 0.05);
+  if (!isNaN(userVal)) {
+    drillHistory.unshift({
+      title: currentDrill.titleShort,
+      userPH: userVal.toFixed(2),
+      stdPH: target.toFixed(2),
+      ok
+    });
+    if (drillHistory.length > 5) drillHistory.pop();
+    if (document.getElementById('scoreCardBox').style.display !== 'none') renderScoreCard();
+  }
+
+  if (currentDrill.kind === "amphi") {
+    const s = currentDrill.s, c = currentDrill.cVal;
+    const simpPH = 0.5 * (-Math.log10(s.Ka1) - Math.log10(s.Ka2));
+    fb.innerHTML = `
+      <div style="font-weight:800;font-size:0.96rem;color:${ok ? 'var(--success)' : 'var(--danger)'};margin-bottom:6px;">
+        ${isNaN(userVal) ? '⚠️ 請先輸入數值！（以下顯示完整步驟詳解）' : (ok ? `🎉 答對了！你的手算結果 ${userVal.toFixed(2)} 與講義 Eq. 13-15 標準解吻合（已記錄至練習成績單）！` : `❌ 你的答案為 ${userVal.toFixed(2)}（已記錄至練習成績單），請對照下方近似條件檢驗：`)}
+      </div>
+      <div><strong>步驟 1｜檢驗分母近似條件：</strong> c / K₁ = ${c.toFixed(4)} / ${fmtSci(s.Ka1)} = <strong>${(c/s.Ka1).toFixed(2)}</strong> ${(c/s.Ka1 < 20) ? '（並非遠大於 1，分母的 1 不可省略！）' : '（遠大於 1，分母 1 + c/K₁ ≈ c/K₁）'}</div>
+      <div style="margin-top:4px;"><strong>步驟 2｜檢驗分子近似條件：</strong> K₂·c = ${fmtSci(s.Ka2 * c)} vs K_w = 1.00 × 10⁻¹⁴ ${((s.Ka2*c) < 20*KW) ? '（K₂·c 未遠大於 K_w，分子必須保留 + K_w！）' : '（遠大於 K_w，可忽略 K_w）'}</div>
+      <div style="margin-top:4px;"><strong>步驟 3｜代入講義 Eq. 13-15：</strong> <code>${currentDrill.approx.formula}</code></div>
+      <div style="margin-top:4px;"><strong>步驟 4｜結論：</strong> 正確 pH = <strong>${target.toFixed(2)}</strong>（若盲目套最簡式 ½(pK₁+pK₂) 會算成 ${simpPH.toFixed(2)}，誤差 ${Math.abs(target-simpPH).toFixed(2)} pH 單位）。</div>
+    `;
+  } else {
+    fb.innerHTML = `
+      <div style="font-weight:800;font-size:0.96rem;color:${ok ? 'var(--success)' : 'var(--danger)'};margin-bottom:6px;">
+        ${isNaN(userVal) ? '⚠️ 請先輸入數值！（以下顯示完整步驟詳解）' : (ok ? `🎉 答對了！你的答案 ${userVal.toFixed(2)} 與標準解吻合（已記錄至練習成績單）！` : `❌ 你的答案為 ${userVal.toFixed(2)}（已記錄至練習成績單），請對照下方四階段計算步驟：`)}
+      </div>
+      <div><strong>步驟 1｜先算當量點體積 Vₑq：</strong> Vₑq = (${currentDrill.C0.toFixed(4)} M × ${currentDrill.V0.toFixed(2)} mL) / ${currentDrill.Ct.toFixed(4)} M = <strong>${currentDrill.Veq.toFixed(2)} mL</strong>。</div>
+      <div style="margin-top:4px;"><strong>步驟 2｜判斷滴定階段：</strong> 加入 V = ${currentDrill.V.toFixed(2)} mL ⇒ 屬於 <strong>${currentDrill.approx.stage}</strong>。</div>
+      <div style="margin-top:4px;"><strong>步驟 3｜代入講義公式：</strong> <code>${currentDrill.approx.formula}</code></div>
+      <div style="margin-top:4px;"><strong>步驟 4｜計算結果對照：</strong> 講義近似式 pH = <strong>${targetApprox.toFixed(2)}</strong>｜精確電荷平衡解 pH = <strong>${target.toFixed(2)}</strong>。</div>
+    `;
+  }
+}
+
+function toggleScoreCard() {
+  const box = document.getElementById('scoreCardBox');
+  renderScoreCard();
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderScoreCard() {
+  const now = new Date();
+  const ts = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  document.getElementById('scTimestamp').textContent = `實測時間：${ts}`;
+
+  const answered = Object.keys(quizState).length;
+  let score = 0;
+  Object.keys(quizState).forEach(k => {
+    if (quizState[k] === QUIZ_QUESTIONS[k].ans) score++;
+  });
+  const pct = answered > 0 ? Math.round((score / QUIZ_QUESTIONS.length) * 100) : 0;
+
+  const pills = QUIZ_QUESTIONS.map((item, idx) => {
+    const st = quizState[idx];
+    const bg = st === undefined ? '#f1f5f9' : (st === item.ans ? '#dcfce7' : '#fee2e2');
+    const col = st === undefined ? '#64748b' : (st === item.ans ? '#15803d' : '#b91c1c');
+    const icon = st === undefined ? '未答' : (st === item.ans ? '✓ 答對' : '✗ 答錯');
+    const shortTag = item.tag.split(' (')[0];
+    return `<div style="padding:6px 10px;border-radius:8px;background:${bg};color:${col};font-size:0.79rem;font-weight:700;border:1px solid rgba(0,0,0,0.06);">
+      第 ${idx+1} 題｜${shortTag}：${icon}
+    </div>`;
+  }).join('');
+
+  const drillRows = drillHistory.length === 0
+    ? `<tr><td colspan="4" style="color:#64748b;text-align:center;">尚未提交上方「隨機計算題」作答紀錄（建議搭配工程計算機算 1–2 題後再截圖！）</td></tr>`
+    : drillHistory.map(d => `<tr>
+        <td>${d.title}</td>
+        <td>pH = ${d.userPH}</td>
+        <td>pH = ${d.stdPH}</td>
+        <td style="font-weight:700;color:${d.ok ? '#15803d' : '#b91c1c'};">${d.ok ? '✓ 驗算通過' : '✗ 已訂正檢討'}</td>
+      </tr>`).join('');
+
+  document.getElementById('scoreCardBody').innerHTML = `
+    <div style="display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;margin-bottom:12px;">
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:0.78rem;color:#1e40af;font-weight:700;">8 題核心觀念測驗得分</div>
+        <div style="font-size:1.85rem;font-weight:900;color:#1e3a8a;margin:2px 0;">${score} / ${QUIZ_QUESTIONS.length}</div>
+        <div style="font-size:0.78rem;color:#475569;">已作答 ${answered} 題（正確率 ${pct}%）</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;">
+        ${pills}
+      </div>
+    </div>
+    <div style="font-size:0.84rem;font-weight:700;color:#1e3a8a;margin-bottom:6px;">🧮 隨機計算題手算實測紀錄（含兩性鹽 Eq. 13-15 與滴定四階段）：</div>
+    <table class="data-table" style="background:#fff;border:1px solid #e2e8f0;">
+      <thead>
+        <tr><th>練習題目條件</th><th>我的計算機手算值</th><th>系統標準解</th><th>核對結果</th></tr>
+      </thead>
+      <tbody>${drillRows}</tbody>
+    </table>
+  `;
+}
+
+function loadDrillIntoSim() {
+  if (!currentDrill || currentDrill.kind === "amphi") {
+    if (currentDrill && currentDrill.kind === "amphi") {
+      applyPreset('ex13_9');
+      switchTab('sim', document.querySelectorAll('.nav-tab')[0]);
+    }
+    return;
+  }
+  document.getElementById('sysType').value = "WA_SB";
+  document.getElementById('inpV0').value = currentDrill.V0;
+  document.getElementById('inpC0').value = currentDrill.C0;
+  document.getElementById('inpCt').value = currentDrill.Ct;
+  document.getElementById('inpKa1').value = currentDrill.ac.Ka.toExponential(2);
+  document.getElementById('indSelect').value = "phth";
+  state.V = currentDrill.V;
+  onSystemTypeChange();
+  setVolume(currentDrill.V);
+  switchTab('sim', document.querySelectorAll('.nav-tab')[0]);
+}
+
+// Initialize everything on load
+window.addEventListener('DOMContentLoaded', () => {
+  renderQuiz();
+  generateDrill();
+  applyPreset('ex12_3');
+});
+</script>
+</body>
+</html>
